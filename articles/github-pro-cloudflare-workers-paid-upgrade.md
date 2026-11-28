@@ -32,7 +32,7 @@ AI agents changed the maths. Automation and execution no longer need my time, so
 
 Handing work over created a new problem, which is trust. An agent that opens a pull request at 3am needs a series of checks and balances behind it, so that what lands matches what I would have written myself. In practice that means more GitHub Actions workflows: tests, linting, formatting, type checks, end-to-end runs and performance audits on every change.
 
-A typical pull request on one of my projects now looks like the screenshot below. Lint, build and functional tests are required checks, so the merge button stays disabled until they pass. SecureCI checks the workflows themselves, Socket Security reports on dependencies, and Cloudflare Pages deploys a preview of the change.
+A typical pull request on one of my projects now looks like the screenshot below. Lint, build and functional tests are required checks, so the merge button stays disabled until they pass. [SecureCI](https://secure-ci.dev/?utm_source=jabran.me&utm_medium=blog&utm_campaign=github-pro-cloudflare-workers-paid-upgrade), a tool I built, checks the workflows themselves, Socket Security reports on dependencies, and Cloudflare Pages deploys a preview of the change.
 
 <img src="../../assets/images/github-pull-request-required-checks.jpg" alt="GitHub pull request checks: required functional tests and lint-and-build, SecureCI, Socket Security and a Cloudflare Pages deployment" />
 
