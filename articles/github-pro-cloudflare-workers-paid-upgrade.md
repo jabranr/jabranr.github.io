@@ -10,9 +10,11 @@ comment: true
 private: false
 ---
 
-I joined GitHub in 2012 and Cloudflare in 2015. In all that time I never paid either of them a penny. GTA 6 came out before I upgraded, and that still feels a bit surreal.
+I joined GitHub on 10 August 2012 and Cloudflare in 2015. In all that time I never paid either of them a penny. GTA 6 came out before I upgraded, and that still feels a bit surreal.
 
 This month I moved to GitHub Pro and Cloudflare Workers Paid. Here is how a decade of free tiers held up, and what changed.
+
+<img src="../../assets/images/github-joined-august-2012.jpg" alt="GitHub profile timeline showing Joined GitHub on August 10, 2012" />
 
 ### A decade on free tiers
 
@@ -30,6 +32,10 @@ AI agents changed the maths. Automation and execution no longer need my time, so
 
 Handing work over created a new problem, which is trust. An agent that opens a pull request at 3am needs a series of checks and balances behind it, so that what lands matches what I would have written myself. In practice that means more GitHub Actions workflows: tests, linting, formatting, type checks, end-to-end runs and performance audits on every change.
 
+A typical pull request on one of my projects now looks like the screenshot below. Lint, build and functional tests are required checks, so the merge button stays disabled until they pass. SecureCI checks the workflows themselves, Socket Security reports on dependencies, and Cloudflare Pages deploys a preview of the change.
+
+<img src="../../assets/images/github-pull-request-required-checks.jpg" alt="GitHub pull request checks: required functional tests and lint-and-build, SecureCI, Socket Security and a Cloudflare Pages deployment" />
+
 When a person opens a few pull requests a week, that is fine. When agents open them every day across several repositories, the Actions minutes add up quickly.
 
 ### Why GitHub Pro
@@ -42,7 +48,11 @@ GitHub Pro raises the included minutes and adds a few features for private repos
 
 The Cloudflare side came from a different direction: security. Attacks on small sites keep growing, and even a personal project gets a steady stream of bots probing for weak spots. I started putting extra protection in front of my projects, and some of that runs as Workers code on every request.
 
-The free Workers plan has a daily request cap and tight limits on CPU time per request. Protection logic that runs on every request, bots included, uses up both. Workers Paid lifts those limits for a small monthly fee, and I no longer have to worry that a burst of bot traffic will take a project offline by exhausting the free allowance.
+Across all my projects, Cloudflare served 3.03 million requests, 19.13 GB of bandwidth and almost a million visits over the last 30 days.
+
+<img src="../../assets/images/cloudflare-30-day-requests-bandwidth-visits.jpg" alt="Cloudflare dashboard for the last 30 days: 3.03M requests, 19.13 GB bandwidth and 999.58k visits" />
+
+That averages about 100,000 requests a day, which is the daily request cap on the free Workers plan. The free plan also has tight limits on CPU time per request, and protection logic that runs on every request, bots included, uses up both. On an average day I was already at the cap, so any spike would push me over. Workers Paid lifts those limits for a small monthly fee, and I no longer have to worry that a burst of bot traffic will take a project offline by exhausting the free allowance.
 
 ### Is the free tier still enough?
 
