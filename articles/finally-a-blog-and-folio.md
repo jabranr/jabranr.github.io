@@ -4,27 +4,27 @@ title: 'Welcome at my blog and folio'
 date: 2012-11-16 07:00:00
 categories: articles
 tags: ['articles', Jabran Rafique, personal blog, portfolio]
-excerpt: 'After pretty much of a year long procrastination, finally I got the chance to setup my blog and folio! Since you already have shown some interest to spend some time here — therefore please let me offer you a warm welcome at my personal space.'
+excerpt: 'After about a year of putting it off, I finally set up my blog and folio. Welcome.'
 comment: true
 private: false
 ---
 
-Since you already have shown some interest to spend some time here — therefore please let me offer you a warm welcome at my personal space. I am a Web Engineer based in London, UK. I hold an experience of over 5 years in web design and development, user interface and user experience modeling, strategy and architecture planning. I am an undergraduate from WLCBMS in Information Technology and Masters of Computer Science in Web Development from Staffordshire University.
+Welcome to my corner of the web. I'm a web engineer in London, UK, with over five years of experience in web design and development, UI and UX modelling, and strategy and architecture planning. I did my undergraduate degree in Information Technology at WLCBMS and a Masters in Computer Science (Web Development) at Staffordshire University.
 
-I advocate semantic web, performance oriented structure and user centric approach using most latest available tools and technologies, and showcase a passion for learning upcoming technologies and tools. For a long time, I had been thinking to have a personal space where I could share my thoughts in detail, present the ideas that strike me from time to time and of course discuss them with you all and showcase my involvements in various on going activities. I hold deep interest in web and geo technologies, graphic designing, geo technologies and relevant stuff.
+I care about the semantic web, fast pages and building for the people who use them, and I like learning new tools as they come out. I've wanted a place like this for a long time: somewhere to write my thoughts out properly, share ideas as they come to me, talk them over with you, and show what I'm working on. My main interests are web and geo technologies, and graphic design.
 
-> I just love the fact that how web is taking over everything, especially making day to day services more conveniently accessible.
+> I love how the web is taking over everything, especially how it makes everyday services easier to get to.
 
 ### Exploring this website
 
-At this website, you will find my various kind of activities related to web, graphics, occasional photography and lot of other random stuff&mdash;hence I could not figure out a better title than “activities” for such a category.
+You'll find my work on the web and in graphics here, plus the occasional photo and a lot of random stuff. I couldn't think of a better name for that section than "activities".
 
-In Blog section you will find my writings&mdash;in those I plan to cover various things that may come to my mind from time to time. Updating the folio and other activities from past will take some time so bear with me on that. You can either subscribe to the [feed](http://jabran.me/feed.xml) or just stay in touch with me on social media i.e. [Twitter](https://twitter.com/@jabranr) where I post any updates from this website and about other interesting stuff I come across.
+The blog is where I'll write about whatever comes to mind. Adding my older work to the folio will take a while, so bear with me. You can subscribe to the [feed](http://jabran.me/feed.xml) or follow me on [Twitter](https://twitter.com/@jabranr), where I post updates from here and other interesting things I find.
 
-I have tried to keep this website design as simple as possible and to best possible user experience. In fact, [Google PageSpeed Insights returns 100/100 score](https://developers.google.com/speed/pagespeed/insights/?url=http%3A%2F%2Fjabran.me) for user experience at this website. Although, I didn’t want to spend an awful amount of time in supporting legacy browsers and their compatibility but you will still find this website suitable enough to even explore on stone age versions of Internet Explorer. All thanks to responsive layout of this website, you can easily experience the ease of use while surfing it from any of your tablets and smart phones.
+I kept the design as simple as I could and focused on the experience. [Google PageSpeed Insights gives it 100/100](https://developers.google.com/speed/pagespeed/insights/?url=http%3A%2F%2Fjabran.me) for user experience. I didn't want to spend ages on legacy browsers, but the site still works on stone age versions of Internet Explorer. The layout is responsive, so it's easy to use on tablets and phones too.
 
-### Web mapping / cartography
+### Web mapping and cartography
 
-I also contribute at [Google Map Maker](http://mapmaker.google.com/) &ndash; a web based cartography platform &ndash; to map the unmapped areas in the world, with special interest for Pakistan and I had been doing this passionately since July 2008. Since March 2011, I am serving as platform advocate (an honorary position) that enables me along with other advocates to organise web mapping events, help others to organise such events, lead and speak at these events to share the experience and benefits of digital maps—especially for developing countries. Since there is a lot to share in this regard, I shall write about this long journey at some different times in future.
+I've contributed to [Google Map Maker](http://mapmaker.google.com/), a web based mapping platform, since July 2008. I map unmapped parts of the world, mostly in Pakistan. Since March 2011 I've been a platform advocate, an honorary role. With the other advocates I organise web mapping events, help other people run them, and lead and speak at them about what digital maps can do, especially for developing countries. There's a lot to tell about that, so I'll write about it separately.
 
 Updated: 17 April 2015

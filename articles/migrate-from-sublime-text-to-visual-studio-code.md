@@ -4,45 +4,45 @@ title: Migrating from Sublime Text to Visual Studio Code
 date: 2017-03-06 07:00:00
 categories: articles
 tags: ['articles', Workflow, Frontend tools, SublimeText, Sublime text, vscode, visual studio code]
-excerpt: Quick story telling all about migrating from Sublime Text to Visual Studio Code.
+excerpt: How I moved from Sublime Text to Visual Studio Code over a weekend, and what I set up.
 permalink:
 thumbnail:
 comment: true
 private: false
 ---
 
-I am a Frontend Web Developer at [Rated People](https://ratedpeople.com) (RP) and my day-to-day job requires me to use tools that I am comfortable too work with and those that serve the purpose. This is why everyone in my team uses a different editor of their choice. The company offers all the support required for better workflow and tools regardlessly. After joining RP back in 2015 I was given a [PHP/WebStorm](https://www.jetbrains.com/phpstorm/) license that I hardly used and instead kept on using [SublimeText](https://www.sublimetext.com/) because of my comfortability with it. Nevertheless PHPStorm is a great IDE!
+I'm a frontend web developer at [Rated People](https://ratedpeople.com) (RP). The team lets everyone use whatever tools they're comfortable with, so we all have different editors, and the company supports whatever setup we choose. When I joined in 2015 I got a [PHP/WebStorm](https://www.jetbrains.com/phpstorm/) license, but I hardly used it and stuck with [SublimeText](https://www.sublimetext.com/) because I knew it well. PHPStorm is a great IDE, to be clear.
 
-So recently I started to look into [Visual Studio Code](https://code.visualstudio.com/) (vscode) after hearing all the good stuff about it &ndash; especially from Twitter and our team lead Simon Delaney. Over this past weekend while learning some advance stuff about HTML5 Canvas, I decided to give vscode a try.
+I kept hearing good things about [Visual Studio Code](https://code.visualstudio.com/) (vscode), on Twitter and from our team lead, Simon Delaney. Last weekend I was learning some advanced HTML5 Canvas, so I tried vscode for it.
 
 <img src="../../assets/images/vscode.png" />
 
-I started with exploring the Welcome screen which gives a fair amount of information to get started.
+I started on the Welcome screen, which has plenty to get you going.
 
-"Interactive Playground" is one of the best thing to start with. It gives you a chance to try special features of vscode interactively.
+"Interactive Playground" is the best place to start. It lets you try vscode's main features hands on.
 
-"Interface Overview" is totaly the next thing to learn about editor's GUI. It gives an interactive tour of the editor to get your familiarize with all the important options.
+"Interface Overview" comes next. It's an interactive tour of the editor's UI that shows you where the important options are.
 
-"Keyboard Shortcuts Reference" is another handy feature which provides all the shortcuts in PDF format &ndash; ready to print. That is useful in case you want to learn vscode key bindings.
+"Keyboard Shortcuts Reference" gives you every shortcut as a printable PDF, which helps if you want to learn the vscode key bindings.
 
-If you are coming from IDEs like SublimeText or Atom, you might find many similarities but still there are some important key bindings that work differently i.e. `CMD/Ctrl + I` to expand selection to whole line instead of `CMD/Ctrl + L` etc but you don't have to learn new shortcuts of vscode. Enter "Import Keyboard Shortcuts" to import/install extension(s) for your favourite editor and start using them straightaway &ndash; be it SublimeText, Atom, PHPStorm, Emacs, Eclipse or vim.
+Coming from SublimeText or Atom, a lot will feel familiar, but some key bindings differ. For example, `CMD/Ctrl + I` expands the selection to the whole line instead of `CMD/Ctrl + L`. You don't have to relearn them, though. Search for "Import Keyboard Shortcuts" and install the extension for your old editor, whether that's SublimeText, Atom, PHPStorm, Emacs, Eclipse or vim.
 
 <img src="../../assets/images/interface-overview.png" />
 <img src="../../assets/images/interactive-playground.png" />
 
-Similarly you can also install a theme of your choice and maintain a desired outlook for the editor. In my case I went for my favourite [Wesbos](https://twitter.com/wesbos)'s [Cobalt2 theme](https://marketplace.visualstudio.com/items?itemName=wesbos.theme-cobalt2). Most themes also come with code formatting and styling, and can easily be configured as required.
+You can install a theme too. I went with my favourite, [Wesbos](https://twitter.com/wesbos)'s [Cobalt2 theme](https://marketplace.visualstudio.com/items?itemName=wesbos.theme-cobalt2). Most themes include code formatting and styling, and they're easy to configure.
 
-Since I also regularly work with PHP/Symfony therefore I installed another couple of extensions to support PHP code formatting and debugging. In total I had to install less than a dozen extensions to make it all work the same way as it was in SublimeText. Most of the handy tools and extensions such as Emmet, Git, Debugger, Terminal and Console come default/built-in which is quite useful as compared to an [initial](https://gist.github.com/jabranr/ec6f20f7f50070710c15) [setup](https://gist.github.com/jabranr/383625c25b8c0c9b36383e0a4c49d6d5) for [SublimeText](https://gist.github.com/jabranr/5a7597531c297033db4e).
+I also work with PHP and Symfony a lot, so I added a couple of extensions for PHP formatting and debugging. In total I needed fewer than a dozen extensions to get everything working the way it did in SublimeText. Emmet, Git, the debugger, the terminal and the console all come built in, which is a lot less work than my [initial](https://gist.github.com/jabranr/ec6f20f7f50070710c15) [setup](https://gist.github.com/jabranr/383625c25b8c0c9b36383e0a4c49d6d5) for [SublimeText](https://gist.github.com/jabranr/5a7597531c297033db4e).
 
 <img src="../../assets/images/themes.png" />
 <img src="../../assets/images/extensions.png" />
 
-Some of the most amazing things about vscode I found are:
+What I like most so far:
 
-- built-in support for many utility tools and options i.e. finding object definition etc. Although for some languages such as PHP, features like this need to be configured separately.
-- built-in debug console, terminal, version control and more
-- lightening fast ⚡
+- Built-in support for things like jumping to an object's definition. Some languages, PHP included, need extra configuration for this.
+- A built-in debug console, terminal and version control
+- It's very fast ⚡
 
-I think I will stick to it for now to give SublimeText a break that it deserves! Go for it and give it a try by downloading from [Visual Studio website](https://code.visualstudio.com/)!
+I'll stick with it for now and give SublimeText a well earned break. If you want to try it, download it from the [Visual Studio website](https://code.visualstudio.com/).
 
 Happy programming!

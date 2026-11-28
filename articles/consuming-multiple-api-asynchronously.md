@@ -4,38 +4,38 @@ title: 'Consuming multiple APIs asynchronously'
 date: 2014-08-21 08:00:00
 categories: articles
 tags: ['articles', Facebook, Graph, API, Google Maps, JavaScript, Asynchorounus, callback]
-excerpt: 'Consuming multiple APIs parallel to each other can be very tricky. Here is a detailed case study to chain multiple APIs with each other using JavaScript’s asynchronous approach.'
+excerpt: 'Using several APIs side by side in one app is tricky. Here is how I chained them with JavaScript callbacks in a Facebook app.'
 permalink:
 thumbnail: assets/images/usa-outdoors-adventure.jpg
 comment: true
 private: false
 ---
 
-Recently, I worked on few Facebook apps that utilized multiple Application Programming Interfaces(APIs) in addition to default [Facebook Graph API](https://developers.facebook.com/docs/graph-api/). Applications normally use provided Software Development Kits(SDKs) to consume an API. At Frontend development, majority of developers, prefer to use JavaScript SDKs for such a purpose. Consuming multiple APIs can be tricky in single app sometime&mdash;especially when using their JavaScript SDKs.
+I recently worked on a few Facebook apps that used several APIs on top of the [Facebook Graph API](https://developers.facebook.com/docs/graph-api/). Apps usually talk to an API through the SDK it provides, and on the frontend most developers use the JavaScript SDKs. Using several APIs in one app can get tricky, especially through their JavaScript SDKs.
 
-There can be multiple reasons behind this tricky behaviour but an obvious one is not able to calculate the load time of an SDK. It can vary from app to app and even from page to page. Therefore, loading multiple SDKs and parallel consumption of their associated APIs, can lead to unexpected responses. For Facebook Graph API, most common examples are [early call warnings for FB methods](http://stackoverflow.com/search?q=fb.getloginstatus+called+before+fb.init).
+The obvious reason is that you can't know how long an SDK will take to load. It varies between apps and even between pages. Load several SDKs and call their APIs in parallel and you can get unexpected responses. With the Graph API, the classic example is the [warning about calling FB methods too early](http://stackoverflow.com/search?q=fb.getloginstatus+called+before+fb.init).
 
-> In an ideal world of APIs, their JavaScript SDKs will be loaded asynchronously &ndash; for almost 99.9% of the time &ndash; to make sure the priority loading of the app and a valid response is returned for any calls made to API.
+> Ideally, JavaScript SDKs load asynchronously, nearly every time, so the app itself loads first and every API call gets a valid response.
 
-[USA Outdoors Adventure](http://j.mp/1ohip3T) app recognises its users by using Facebook Graph API and then loads their up-to-date status by consuming Graph, Google Maps and its own Outdoors Adventure(OA) API. The process flow is as following:
+The [USA Outdoors Adventure](http://j.mp/1ohip3T) app identifies users through the Graph API, then loads their latest progress using the Graph API, Google Maps and its own Outdoors Adventure (OA) API. The flow is:
 
 - Check user status (Graph API)
 - Confirm user registration (OA API)
 - Check user status and get user data (OA API)
 - Load user status (Google Maps API)
 
-To stick with this cascading flow, API calls need to be chained accordingly to avoid errors, unexpected results or early call warnings. So APIs call flow goes as following:
+Each step depends on the one before, so the API calls have to be chained to avoid errors, odd results or early call warnings:
 
 - Call Graph API
 - Call OA API as a callback to Graph API
 - Call Google Maps API as a callback to OA API
 - Setup Frontend using final data in hand
 
-Here I will go through all these steps explaining how it works best by chaining calls for multiple APIs. <sup>1</sup>
+Below I go through each step. <sup>1</sup>
 
 ## Facebook Graph API
 
-This app uses Facebook user ID in order to identify and keep track of user progress. Facebook JavaScript SDK has built-in methods of returning asynchronous calls that can defer custom steps until SDKs are fully loaded so the relevant functions are available to the app. Here is quick overview with default Facebook SDK initialization code:
+The app uses the Facebook user ID to identify users and track their progress. The Facebook JavaScript SDK has a built-in async hook that holds back your own code until the SDK has fully loaded and its functions are available. Here's the standard initialisation code:
 
 ```javascript
 window.fbAsyncInit = function () {
@@ -62,9 +62,9 @@ window.fbAsyncInit = function () {
 })(document, 'script', 'facebook-jssdk');
 ```
 
-Passing a custom function `myCallbackFunc` in `FB.getLoginStatus(...)`, will have a deferred execution and will be served as callback.
+`myCallbackFunc`, passed to `FB.getLoginStatus(...)`, runs later as the callback.
 
-Now depending on personal choice, that may or may not be an optimal workflow &ndash; so here is a better workflow by using [Socialmedia.js](http://jabran.me/projects/socialmedia-js). Making an exact similar call with `Socialmedia.js` could not be anymore simpler.
+You may or may not like working that way. With [Socialmedia.js](http://jabran.me/projects/socialmedia-js) the same call is shorter:
 
 ```javascript
 var myFbApp = new Socialmedia.Facebook({
@@ -75,9 +75,9 @@ var myFbApp = new Socialmedia.Facebook({
 
 ## Outdoors Adventure (OA) API
 
-Now that we have Facebook SDK ready to use as well as user status from Graph API. We can use user status to determine if user is connected to the app as yet so we can make use of OA API or ask user to connect otherwise.
+The Facebook SDK is ready and we have the user's status from the Graph API. That status tells us whether they've connected to the app yet. If they have, we can call the OA API. If not, we ask them to connect.
 
-A simple `jQuery.getJSON` call grabs user data from OA API. But first, we want user to authenticate the app by giving appropriate permissions so that we know who this user is. Here is the breakdown of complete scenario:
+A plain `jQuery.getJSON` call gets the user's data from the OA API. First, though, the user has to authorise the app with the right permissions so we know who they are. The whole thing:
 
 ```javascript
 function myCallbackFunc(response) {
@@ -109,7 +109,7 @@ function isConnectedUser(response) {
 
 ## Google Maps API
 
-Now that we have the user identity, status and progress data in JSON format, we can utilize this information for a personalised Google Maps layout. Here is the breakdown to load Google Maps functions.
+With the user's identity, status and progress in JSON, we can build a personalised Google Map. Loading the map:
 
 ```javascript
 function loadGoogleMapsFunc(json) {
@@ -134,7 +134,7 @@ function loadGoogleMapsFunc(json) {
 }
 ```
 
-Google Maps is loaded now and ready to use. It is time to load user data to display on map. Here we go:
+Once the map is ready, put the user's data on it:
 
 ```javascript
 function setupLocationData(map, json) {
@@ -150,13 +150,13 @@ function setupLocationData(map, json) {
 }
 ```
 
-This process may go on as we add more and more interactivity into this. We can also display a loading status or animated progress cricle between calls so to provide a better user experience and so on.
+The chain grows as you add more interactivity. You could also show a loading message or a spinner between calls so users aren't left staring at nothing.
 
-So go ahead and try<sup>2</sup> the [USA Outdoors Adventure app](http://j.mp/1oVh3SD). Your feedback or any questions are always welcome!
+Give the [USA Outdoors Adventure app](http://j.mp/1oVh3SD) a try<sup>2</sup>. Feedback and questions are welcome.
 
 <footer>
 
-1. [Require.js](http://requirejs.org) can also be used to manage chained calls between multiple libraries.
-2. Eligibility to enter into competition is explained in app terms.
+1. You can also use [Require.js](http://requirejs.org) to manage chained calls between libraries.
+2. The app's terms explain who can enter the competition.
 
 </footer>

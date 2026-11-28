@@ -5,29 +5,28 @@ date: 2013-03-08 07:00:00
 categories: articles
 tags:
   ['articles', Beatport API, Facebook API, GitHub, Instagram API, JavaScript, Open Graph, PHP, Spotify API, Twitter API]
-excerpt: 'This PHP wrapper for Instagram API intends to provide an easy access to majority of methods in Instagram API as well as to OAuth authentication and authorization.'
+excerpt: 'A PHP wrapper that gives you simple access to most Instagram API methods, plus OAuth authentication and authorisation.'
 comment: true
 private: false
 ---
 
-Recently, I have been very much into building Facebook applications. These applications vary from simple HTML forms for user data capture with fan gates to complex surveys—but with interactive, simple and engaging UI.
+I've been building a lot of Facebook applications lately. They range from simple data capture forms behind fan gates to long surveys, and I try to keep the UI simple and engaging in all of them.
 
-This also gave me an opportunity to experiment with various RESTful web services such as [Facebook Open Graph][facebook-graph], [Twitter][twitter], [Instagram][instagram], [Spotify][spotify] and [Beatport][beatport] APIs in unique manners. However, Instagram API was the one that I happened to use quite a lot while building few applications—therefore is the main focus of this post.
+Along the way I've used a few RESTful APIs, including [Facebook Open Graph][facebook-graph], [Twitter][twitter], [Instagram][instagram], [Spotify][spotify] and [Beatport][beatport]. Instagram is the one I ended up using most, so that's what this post is about.
 
-Going through development with Instagram API with no existing libraries based on its SDKs is a long story itself to tell at another time perhaps. Nonetheless, after facing much of trouble at the end I decided to build a custom PHP class. The idea is to make API’s various methods easily accessible. So here it is with a very initial version. It lacks few important methods currently which I shall be updating in few days. However, current methods are enough to authorise a user and get their basic information.
+There were no libraries built on its SDKs, and working with the API without one is a story for another day. After a lot of trouble I wrote my own PHP class to make the API's methods easier to call. This is a very early version. A few important methods are missing and I'll add them over the next few days, but what's there is enough to authorise a user and fetch their basic information.
 
-The package consists of two files.
+The package has two files:
 
 - `instagram.class.php`
-- `ig-config.php`
-- `ig-config.php` shall contain the configuration information that is required for `instagram.class.php` to work properly.
+- `ig-config.php`, which holds the configuration `instagram.class.php` needs
 
-### Instructions:
+### Usage
 
-- Include/require the `instagram.class.php` file.
-- Create a new instance of class i.e. `$ig = new JRIG( parameters )`;
+- Include or require `instagram.class.php`.
+- Create an instance: `$ig = new JRIG( parameters )`;
 
-**Parameters:**
+Parameters:
 
 ```php
 
@@ -38,11 +37,9 @@ $scope
 
 ```
 
-The parameters are optional and by default an instance will take the parameter values from `ig-config.php`
+All parameters are optional. By default the instance reads them from `ig-config.php`. Pass them in when you want an instance for a different registered Instagram client.
 
-However, if you like to create an instance on the go to use another registered Instagram client then you can do so by providing these optional parameters.
-
-Following methods are currently available using a defined instance:
+These methods are available on an instance:
 
 ```php
 // returns an Instagram OAuth URI
@@ -62,11 +59,11 @@ $ig->get_access_token();
 
 ```
 
-A number of other methods are also part of this release. The project is available at GitHub under MIT License for use and contributions.
+The release has a few other methods too. It's on GitHub under the MIT License if you want to use it or contribute.
 
-**Example:** [http://jabran.me/sandbox/igapi/](http://jabran.me/sandbox/igapi/)
+Example: [http://jabran.me/sandbox/igapi/](http://jabran.me/sandbox/igapi/)
 
-**GitHub:** [https://github.com/jabranr/instagram-api-php](https://github.com/jabranr/instagram-api-php)
+GitHub: [https://github.com/jabranr/instagram-api-php](https://github.com/jabranr/instagram-api-php)
 
 [facebook-graph]: https://developers.facebook.com/docs/concepts/opengraph/
 [twitter]: https://dev.twitter.com/docs/api

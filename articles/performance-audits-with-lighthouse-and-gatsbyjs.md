@@ -4,18 +4,18 @@ title: Performance audits with GatsbyJS and Lighthouse
 date: 2019-02-05 07:00:00
 categories: articles
 tags: ['articles', gatsbyjs, lighthouse, performance, audit, chrome, devtools, CD, CI]
-excerpt: How to integrate Lighthouse into GatsbyJS CD/CI pipeline
+excerpt: Run Lighthouse audits against a GatsbyJS production build from npm scripts, so they can run in a CI/CD pipeline.
 comment: true
 private: false
 ---
 
-GatsbyJS is a great tool to create static pages. The best part is the integration of different modern technologies together e.g. NodeJS, ReactJS and GraphQL. A combination of those in GatsbyJS gives you set of powerful tools and commands that sets out a world of unlimited opportunities.
+GatsbyJS is a great tool for building static sites. What I like most is how it ties NodeJS, ReactJS and GraphQL together, and the commands it gives you on top of them.
 
-I came across this requirement of integrating performance audits on a GatsbyJS project as part of the Continuous Development(CD) and Continuous Integration(CI) pipelines. [Lighthouse](https://developers.google.com/web/tools/lighthouse/) is without a doubt the best tool out there for such purpose.
+On a recent GatsbyJS project I needed performance audits in the continuous delivery (CD) and continuous integration (CI) pipelines. [Lighthouse](https://developers.google.com/web/tools/lighthouse/) is the best tool I know for this.
 
-Audits are meant to be performed on a production build to reflect more accurate results. Therefore in order to run an audit we must have a production build and being served from a server. GatsbyJS provides options to create a production build and serve it from a local server. These commands are `gatsby build` and `gatsby serve` respectively.
+Audits give more accurate results on a production build, so you need one built and running on a server. GatsbyJS can do both locally with `gatsby build` and `gatsby serve`.
 
-Normally I would have these as a combined command inside `npm scripts` in `package.json` i.e.
+I usually combine them in the `npm scripts` in `package.json`:
 
 ```json
 ...
@@ -29,11 +29,11 @@ Normally I would have these as a combined command inside `npm scripts` in `packa
 ...
 ```
 
-Now we can run `npm run preview` in terminal and it will serve the production site at `http://localhost:9000`. Now we can perform an audit using Chrome browser DevTools `Audit` tab which will produce a nice report for us.
+Run `npm run preview` and the production site is served at `http://localhost:9000`. From there you can run an audit from the `Audit` tab in Chrome DevTools and get a report.
 
-> There is an excellent guide on this at [GatsbyJS docs](https://www.gatsbyjs.org/docs/audit-with-lighthouse/).
+> The [GatsbyJS docs](https://www.gatsbyjs.org/docs/audit-with-lighthouse/) have a good guide on this.
 
-However, in order to have this run in a CD/CI pipeline, we need command-line interface of `lighthouse` that we can install as a node module.
+To run it in a CI/CD pipeline you need the `lighthouse` command line tool, which you can install as a node module.
 
 ```bash
 npm install -D lighthouse
@@ -45,7 +45,7 @@ or
 yarn add -D lighthouse
 ```
 
-Then we can modify our `npm scripts` in `package.json` to include following:
+Then add these to the `npm scripts` in `package.json`:
 
 ```json
 ...
@@ -63,22 +63,22 @@ Then we can modify our `npm scripts` in `package.json` to include following:
 ...
 ```
 
-It may already be self-explanatory but here is quick run through:
+What each one does:
 
-- `audit` runs the `lighthouse` on given URL which in this case is `http://localhost:9000` since GatsbyJS serves the site on port 9000.
-- `preview:start` is same as `preview` command but with some difference. It makes sure that GatsbyJS serves the site in background and does not block further commands to run.
-- `preview:stop` basically kills the GatsbyJS service running in the background assuming it is running on port 9000
-- `perf:audit` runs the combination of above commands to make a build, serve it in the background, run the `lighthouse` audit, opens the report in browser and kills the background service
+- `audit` runs `lighthouse` against `http://localhost:9000`, the port GatsbyJS serves on.
+- `preview:start` is like `preview`, except GatsbyJS serves the site in the background so the next commands can run.
+- `preview:stop` kills the background GatsbyJS server, assuming it's on port 9000.
+- `perf:audit` chains them: build, serve in the background, run the audit, open the report in the browser, then kill the server.
 
-> The `--view` flag to `lighthouse` part will open the report in browser after it is ready.
+> The `--view` flag opens the report in the browser once it's ready.
 
 ## Gotcha
 
-GatsbyJS will try to serve on port 9000 but if some other process is already using it then it may offer another port to serve. Normally an increment by one e.g. 9001. In such a case, `lighthouse` may fail to run as port 9000 may not be the one serving the GatsbyJS site.
+GatsbyJS tries port 9000 first. If something else is using it, it may offer another port, usually the next one up, like 9001. Then `lighthouse` can fail, because port 9000 isn't serving the GatsbyJS site.
 
-## Usage in CI pipeline
+## Using it in CI
 
-Since `lighthouse` can generate report in different formats including JSON, it can easily be read and evaluated by CI tools. This would be useful for a website with set performance budget so that in a CI pipeline, a build will fail if it does not meet the defined minimum criteria. This is what we are trying to achieve at [Rated People](https://www.ratedpeople.com).
+`lighthouse` can write its report as JSON among other formats, so CI tools can read and check it. With a performance budget in place, the CI build fails when the site falls below the minimum you set. That's what we're working towards at [Rated People](https://www.ratedpeople.com).
 
 ### References
 

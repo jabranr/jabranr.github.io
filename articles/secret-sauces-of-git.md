@@ -4,56 +4,56 @@ title: 'Secret sauces of Git'
 date: 2016-06-10 07:00:00
 categories: articles
 tags: ['articles', Git, Github, version control]
-excerpt: 'Here I go through some advance use of Git as part of my daily workflow'
+excerpt: 'The less common Git commands I reach for when my daily workflow goes sideways.'
 permalink:
 thumbnail:
 comment: true
 private: false
 ---
 
-<p class="lead">Git is an essential part of my daily workflow. There are certain awkward situations that require use of certain Git commands that are normally not part of regular workflows.</p>
+<p class="lead">I use Git all day. Every so often I get into an awkward spot that needs a command I don't use in my normal workflow.</p>
 
-As part of agile workflow at [Rated People](http://ratedpeople.com) we use [Atlassian JIRA](http://atlassian.com/jira) – tightly coupled with many other integrated technologies &ndash; all together making a combined workflow of TDD, CD and CI. To make sure JIRA tickets are tracked correctly we enforce that each commit message should include JIRA ticket number in it. On failing to do so developers get an error and not able to push changes to remote.
+At [Rated People](http://ratedpeople.com) our agile workflow runs on [Atlassian JIRA](http://atlassian.com/jira), wired into a lot of other tools for TDD, CD and CI. So that tickets are tracked properly, every commit message has to include a JIRA ticket number. If it doesn't, you get an error and can't push to the remote.
 
-### Update last commit message:
+### Change the last commit message
 
-Let's say, I forgot to add JIRA ticket number in a commit that I just finalised. Now I cannot push the changes until commit message is updated with a JIRA ticket number. In such situation, to edit most recent commit message I use following Git command:
+Say I forgot the ticket number in the commit I just made. I can't push until the message has one. To edit the most recent commit message I run:
 
 ```bash
 $ git commit --amend
 ```
 
-This will open commit message in default Git editor where I can edit the commit message and save the changes. Now I can push the latest commits with no problem.
+That opens the message in Git's default editor. Edit it, save, and the push goes through.
 
-> You can set a default Git editor using `$ git config --global core.editor {editor_name}` where replace `editor_name` with correct editor name i.e. vim, pico, nano etc.
+> Set the default editor with `$ git config --global core.editor {editor_name}`, replacing `editor_name` with vim, pico, nano or whatever you use.
 
-### Update few commit messages:
+### Change several commit messages
 
-But sometimes when I have some [good music](http://soundcloud.com/jabran-rafique) going in the headphones, I may randomly forget to add JIRA ticket number in multiple commit messages. In such case, above command to amend the last commit message is not useful anymore. Instead following command that uses `rebase` with a flag and number of commits to amend works better:
+With [good music](http://soundcloud.com/jabran-rafique) in my headphones I sometimes forget the ticket number on several commits. Amending only fixes the last one, so I use an interactive `rebase` over the last few commits instead:
 
 ```bash
 $ git rebase -i HEAD~{n}
 ```
 
-Where `n` is number of commits to be listed. Here comes the interesting part as this command is completed in following two steps:
+`n` is the number of commits to list. It works in two steps.
 
 #### Step 1
 
-Opens a list of specified number of commits in default editor in following format.
+Git opens the list of commits in your editor, one per line, like this:
 
 ```bash
 pick commit_hash commit_message
 ```
 
-To update a commit message, we replace `pick` with `reword` and above line becomes:
+To change a commit's message, replace `pick` with `reword`:
 
 ```bash
 reword commit_hash commit_message
 ```
 
-> Beware that removing a complete line will result in lost of commit.
+> If you delete a whole line, you lose that commit.
 
-At the bottom it also lists out all the available options.
+The available commands are listed at the bottom:
 
 ```bash
 # Commands:
@@ -65,50 +65,50 @@ At the bottom it also lists out all the available options.
 # x, exec = run command (the rest of the line) using shell
 ```
 
-Saving the changes completes step 1 and enters into step 2.
+Save and close to move on to step 2.
 
 #### Step 2
 
-Each commit prefixed with word `reword` will open one after each other where commit messages can be updated as required. Save and exit to update the commit messages.
+Each commit marked `reword` opens in turn so you can edit its message. Save and exit each one.
 
-### Pushing updated commit messages:
+### Push rewritten commits
 
-Now like me, if you were too quick to push the changes to remote then you cannot push any changes made to the commits using one of the above methods. Use `--force` flag to push changes to remote with updated commits.
+If, like me, you'd already pushed, a normal push of the rewritten commits will be rejected. Use `--force`:
 
 ```bash
 $ git push origin HEAD --force
 ```
 
-### Remove remote branch:
+### Delete a remote branch
 
-Sometimes we create unwanted or wrong branches in remote but unable to delete those &ndash; perhaps due to limited permissions. Use following Git command to permanently delete a branch in remote:
+Sometimes a wrong or unwanted branch ends up on the remote and you can't delete it, perhaps because of limited permissions. This deletes it from the remote for good:
 
 ```bash
 $ git push origin --delete {branch_name}
 ```
 
-> Beware that this action CANNOT be undone. A branch deleted from remote cannot easily be recovered so proceed with caution and backup branches first.
+> You CANNOT undo this. A branch deleted from the remote is hard to recover, so back it up first.
 
-### Add changes to finalised commit:
+### Add changes to a commit you've already made
 
-Sometimes we finalise commits only to realise that there were few more changes that could have been part of the same commit. Enter Git soft reset:
+Sometimes I commit and then realise a few more changes belonged in it. A soft reset handles that:
 
 ```bash
 $ git reset --soft HEAD~{n}
 ```
 
-Where `n` is a number of one finalised commit message that will be reset softly. Once done with further changes use following command to finalise the commit again by retaining the existing commit message.
+`n` is how many commits to undo. Their changes stay staged. When you've made the extra changes, commit again and reuse the old message with:
 
 ```bash
 $ git commit -c ORIG_MSG
 ```
 
-### Fancy Git log:
+### A nicer Git log
 
-A last but not lease and my favourite Git log command is combination of multiple flags that outputs an interactive view of Git history.
+My favourite log command combines a few flags to show the history as a graph:
 
 ```bash
 $ git log -{n} --oneline --stats --color --graph --pretty
 ```
 
-Where `n` is number of commits to be shown as part of the log.
+`n` is the number of commits to show.

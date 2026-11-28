@@ -4,14 +4,14 @@ title: Find Greatest Common Factor (Maths series)
 date: 2025-10-20 09:00:00
 categories: articles
 tags: ['articles', 'maths', 'programming', 'formulas', 'algorithm', 'factor', 'gcf', 'gcd', 'hcf', 'hcd']
-excerpt: Documenting my journey of re-learning maths by teaching and helping my son for his 11+ test. Here I learn how to find Great Common Factor (GCF) for given numbers.
+excerpt: I'm re-learning maths while helping my son prepare for his 11+ test. This one is about finding the Greatest Common Factor (GCF) of a set of numbers.
 comment: false
 private: false
 ---
 
-GCF (or HCF) is the largest positive natural number (integer) that divides all given numbers without a remainder. For example, GCF of 18 and 27 is 9.
+The GCF (or HCF) is the largest positive whole number that divides all the given numbers with no remainder. The GCF of 18 and 27 is 9.
 
-Here is a tree breakdown of finding all factors and then choose the common highest factor:
+Here are factor trees for both. Break each number into factors, then pick the highest one they share:
 
 <div class='sm:flex sm:gap-4 sm:justify-evenly sm:[&>*]:grow'>
 
@@ -40,20 +40,20 @@ Here is a tree breakdown of finding all factors and then choose the common highe
 
 ### Problem
 
-Let's think of a real-life example to make use of GCF.
+A real life example:
 
 - A baker has 24 chocolate muffins and 36 vanilla muffins.
-- He wants to pack them in boxes so each box has the same number of muffins and no muffins are left out.
+- He wants to pack them into boxes so every box has the same number of muffins and none are left over.
 
 ### Solution
 
-We can make use of [Euclid’s Algorithm](https://en.wikipedia.org/wiki/Euclidean_algorithm).
+Use [Euclid's algorithm](https://en.wikipedia.org/wiki/Euclidean_algorithm):
 
-- Subtract smallest number from largest number
-- Subtract smallest number from result of previous calculation until reach zero
-- GCF is the number before it reached zero
+- Subtract the smaller number from the larger one
+- Keep subtracting the smaller number from the result until you reach zero
+- The GCF is the number just before zero
 
-So from our above example we have largest number is 36 and smallest number is 24:
+In the example the larger number is 36 and the smaller is 24:
 
 ```md
 36 - 24 = 12
@@ -61,9 +61,9 @@ So from our above example we have largest number is 36 and smallest number is 24
 12 - 12 = 0
 ```
 
-So the GCF is 12 that means the baker needs 12 of each muffins in a box for equal share with no left overs.
+The GCF is 12, so the baker can split both kinds of muffin evenly with nothing left over.
 
-Here’s a small JavaScript method:
+In JavaScript:
 
 ```js
 function gcf(num1, num2) {
@@ -76,23 +76,21 @@ function gcf(num1, num2) {
 }
 ```
 
-**Example:**
+Example:
 
 ```js
 gcf(24, 36); // 12
 ```
 
----
+### GCF for more than two numbers
 
-### GCF for Multiple Numbers
-
-It gets interesting when there are more than 2 numbers. Using the same Euclid's Algorithm, we can select two largest numbers in given list of numbers and find GCF. Let's say we want to find GCF for 20,50,125 so it will be:
+With more than two numbers it gets more interesting. You can use the same algorithm on the two largest numbers first, then on that result and the next number. For 20, 50 and 125:
 
 ```
 answer = GCF(GCF(125, 50), 20)
 ```
 
-Let create a helper method to find 2 largest numbers from the list of numbers:
+A helper to get the two largest numbers from a list:
 
 ```js
 function getTwoLargest(...args) {
@@ -103,7 +101,7 @@ function getTwoLargest(...args) {
 }
 ```
 
-Let's use this in our original GCF method:
+And the GCF function updated to use it:
 
 ```js
 // accept unknown list of numbers
@@ -121,22 +119,22 @@ function gcf(...args) {
 }
 ```
 
-**Example:**
+Example:
 
 ```js
 gcf(20, 50, 125); // GCF of all three is 25
 ```
 
-This same method can be used to find:
+The same method also finds:
 
 - Greatest Common Denominator (GCD)
 - Greatest Common Divisor (GCD)
 
 > ### Maths meets programming
 >
-> Helping my son, Omer prepare for the 11+ test reignited my interest in maths. With over couple of decades in programming, I naturally started applying what I was learning—turning formulas into code. This blog is my way of documenting that journey.
+> Helping my son, Omer, prepare for the 11+ test got me interested in maths again. I've been programming for over 20 years, so I kept turning the formulas we covered into code. These posts are my notes from that.
 >
-> > These are simple problems, often solved and available on coding platforms, but this is my personal exploration of learning and implementation.
+> > These problems are simple and you'll find them solved on plenty of coding sites. This is just me working through them.
 
 ### Others in the Maths series
 

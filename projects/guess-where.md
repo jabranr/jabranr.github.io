@@ -4,13 +4,13 @@ title: Guess where – an interactive geo quiz
 date: 2016-11-06 08:00:00
 tags: projects
 excerpt: >
-  An interactive geo quiz game app to guess town/city name from given choices and a unmarked map.
+  A geo quiz: look at an unmarked map and pick the right town or city from the choices.
 code: https://github.com/jabranr/guess-where
 private: false
 thumbnail: assets/images/projects/guess-where.png
 featured: true
 ---
 
-An interactive geo quiz game app to guess town/city name from given choices and a unmarked map. This is inspired from a geo-quiz by the [Telegraph](http://www.telegraph.co.uk/travel/quizzes/Quiz-Can-you-identify-these-cities/).
+A geo quiz game. You get an unmarked map and a few choices, and you guess which town or city it is. The idea came from a [Telegraph quiz](http://www.telegraph.co.uk/travel/quizzes/Quiz-Can-you-identify-these-cities/).
 
-The game is available to play at [http://jabran.me/guess-where](http://jabran.me/guess-where)
+[Play it here](http://jabran.me/guess-where).

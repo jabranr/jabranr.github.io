@@ -4,35 +4,33 @@ title: PHP library for Twitter API v1.1
 date: 2013-10-09 08:00:00
 tags: projects
 excerpt: >
-  PHP wrapper to fetch Tweets from Twitter API. This project has been deprecated and no longer maintained.
+  A PHP wrapper for fetching Tweets from the Twitter API. Deprecated and no longer maintained.
 code: https://github.com/jabranr/twitter-api-v1.1
 private: false
 thumbnail:
 featured:
 ---
 
-> This project is deprecated and no more maintained.
+> This project is deprecated and no longer maintained.
 
-Please use the new improved version of this project named as “Fetchwitter” and available at [https://github.com/jabranr/fetchwitter](https://github.com/jabranr/fetchwitter)
+Use [Fetchwitter](https://github.com/jabranr/fetchwitter) instead. It replaces this library.
 
----
-
-### How to use / How it works
+### How it works
 
 #### Step 1: Create an application
 
-First of you will need to register/login at [https://dev.twitter.com/apps](https://dev.twitter.com/apps) and create a new application. Fill out the required fields and it will generate the required credentials for you. The only credentials you need are `consumer key` and `consumer secret`.
+Sign in at [https://dev.twitter.com/apps](https://dev.twitter.com/apps) and create a new application. Once you fill in the required fields, Twitter generates the credentials. You only need the `consumer key` and `consumer secret`.
 
-#### Step 2: Exchange credentials for access token
+#### Step 2: Exchange credentials for an access token
 
-Now you need to make a POST request to API’s oAuth endpoint to exchange above-mentioned credentials for an `access token`. The request made at this stage requires `Authorization headers`. This will result in a response with app level `bearer access token`. You might want to save/cache the acquired `access token` instead of making a request each time.
+Make a POST request to the API's OAuth endpoint to swap those credentials for an `access token`. This request needs `Authorization headers`, and the response contains an app level `bearer access token`. Save or cache the token so you don't request a new one every time.
 
-#### Step 3: Make request to get the required feed
+#### Step 3: Request the feed
 
-Now that you have the `access token`, you can make requests to Twitter API endpoint and receive data in response. The request made at this stage also requires inclusion of `Authorization headers`.
+With the `access token` you can call the Twitter API endpoints and get data back. These requests also need `Authorization headers`.
 
-Now since all these results are returned in plain text and so are the links, hashtags and mentions in the tweets. This issue can easily be solved by using `regex match and replace` methods, that is available in this example as `text2tweet()` function.
+The API returns tweets as plain text, so links, hashtags and mentions come back unlinked. A regex match and replace fixes that, and the example includes one as the `text2tweet()` function.
 
 ### License
 
-Project is available under [MIT License](http://opensource.org/licenses/MIT)
+[MIT License](http://opensource.org/licenses/MIT)

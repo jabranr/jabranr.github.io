@@ -4,14 +4,14 @@ title: 'CSS pseudo elements'
 date: 2016-06-03 07:00:00
 categories: articles
 tags: ['articles', CSS, CSS3, pseudo elements]
-excerpt: 'Comparing two different use cases for CSS pseudo elements'
+excerpt: 'Two ways to drop the separator after the last nav item, and why :not is the cleaner one.'
 permalink:
 thumbnail:
 comment: true
 private: false
 ---
 
-Recently while writing CSS for a site's navigation I needed to add separation between navigation items. Basically a bullet between each item of navigation. The most common method would be to use the CSS pseudo elements "after/before" for this so I went ahead and set it up. Here is the markup for navigation that is basically a simple unordered list:
+I was styling a site's navigation recently and needed a bullet between each item. The usual way to do that is with the `::after` or `::before` pseudo element, so that's what I reached for. The markup is a plain unordered list:
 
 ```html
 <div class="site">
@@ -24,7 +24,7 @@ Recently while writing CSS for a site's navigation I needed to add separation be
 </div>
 ```
 
-Here is the CSS that styles the above unordered list:
+And the CSS for it:
 
 ```css
 .site__nav {
@@ -39,7 +39,7 @@ Here is the CSS that styles the above unordered list:
 }
 ```
 
-Following CSS would add a bullet after each item as an `::after` pseudo element.
+This adds a bullet after each item with `::after`:
 
 ```css
 .site__nav-item::after {
@@ -52,9 +52,9 @@ Following CSS would add a bullet after each item as an `::after` pseudo element.
 }
 ```
 
-Now that bullet is added after each item in navigation, it looks a bit odd to have a bullet in front of last item. So we can remove it by following two methods:
+That leaves a stray bullet after the last item, which looks odd. There are two common ways to get rid of it.
 
-#### By hiding it:
+#### Hide it
 
 ```css
 .site__nav-item:last-child::after {
@@ -62,7 +62,7 @@ Now that bullet is added after each item in navigation, it looks a bit odd to ha
 }
 ```
 
-#### By setting empty content:
+#### Empty its content
 
 ```css
 .site__nav-item:last-child::after {
@@ -70,7 +70,7 @@ Now that bullet is added after each item in navigation, it looks a bit odd to ha
 }
 ```
 
-In both cases we have basically hid the element or it's content but the element itself still exists. Using `:not` CSS selector instead will not create the pseudo element in first place &ndash; eliminating the need of extra efforts to hide it. Here is an example using `:not` CSS selector:
+Either way the pseudo element still exists. You've only hidden it or blanked it out. With the `:not` selector the browser never creates it for the last item, so there's nothing to hide:
 
 ```css
 .site__nav-item:not(:last-child)::after {
@@ -83,4 +83,4 @@ In both cases we have basically hid the element or it's content but the element 
 }
 ```
 
-I am not sure what impact it might have on performance as I have not tested it but nontheless it seems like a better option to go with.
+I haven't tested whether it makes any difference to performance, but it reads better and I'd go with it.

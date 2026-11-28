@@ -4,20 +4,20 @@ title: How to resolve Cloudflare Workers Sites deploy error in a Remix app
 date: 2023-02-14 07:00:00
 categories: articles
 tags: ['articles', remix, wrangler, cloudflare, workers, 'workers-sites']
-excerpt: How to resolve "The uploaded script has no registered event handlers. " in the Remix.run app
+excerpt: How to fix "The uploaded script has no registered event handlers" when deploying a Remix app to Cloudflare Workers Sites.
 comment: true
 private: false
 ---
 
-If you have a Cloudflare Workers Sites in [Remix](https://remix.run), there are high chance that you may have already or will face the following error on Cloudflare deployment:
+If you run a Cloudflare Workers Site with [Remix](https://remix.run), there's a good chance you've hit, or will hit, this error when you deploy:
 
 ```bash
 The uploaded script has no registered event handlers. [code: 10068]
 ```
 
-This error happens with `wrangler` v2 in the Remix app. It happens when any of the packages/dependencies in the Remix app has ESM export format. When it all gets bundled with the `worker` script then `wrangler`'s guessing the worker format does not work quite accurately.
+It comes from `wrangler` v2. If any dependency in the Remix app uses ESM exports, then once everything is bundled into the `worker` script, `wrangler` guesses the worker format wrong.
 
-Here is what it says about the guessing worker format in the `wrangler` code in **`node_modules/wrangler/src/entry.ts`**:
+This is how `wrangler` describes the guess, in `node_modules/wrangler/src/entry.ts`:
 
 ```js
 /**
@@ -32,21 +32,21 @@ export default async function guessWorkerFormat(
 ...
 ```
 
-There is already an [issue](https://github.com/cloudflare/workers-sdk/issues/1668) and a [pull request](https://github.com/cloudflare/workers-sdk/pull/2396) for this at the wrangler GitHub repository.
+There's an open [issue](https://github.com/cloudflare/workers-sdk/issues/1668) and a [pull request](https://github.com/cloudflare/workers-sdk/pull/2396) for it in the wrangler repository.
 
-Meanwhile, to get our apps working, we can fix the issue using a custom patch. Here are the steps to patch the `wrangler` to make it work as expected in two parts.
+Until that lands, you can patch `wrangler` yourself. There are two parts.
 
 ### Part 1
 
-> Part 1 is only needed once since it's just the setup.
+> You only need to do Part 1 once.
 
-- Install `patch-package`—an extremely useful package to patch broken node modules.
+- Install `patch-package`, which lets you patch broken node modules and keep the patch in your repo.
 
 ```bash
 npm install patch-package
 ```
 
-- Now go to **`node_modules/wrangler/src/entry.ts`** and replace all entries for:
+- Open `node_modules/wrangler/src/entry.ts` and replace every:
 
 ```js
 format: 'esm';
@@ -58,7 +58,7 @@ with
 format: hint === 'service-worker' ? 'cjs' : 'esm';
 ```
 
-- Now go to **`node_modules/wrangler/wrangler-dist/cli.js`** and repeat the above step and replace all entries for:
+- Do the same in `node_modules/wrangler/wrangler-dist/cli.js`. Replace every:
 
 ```js
 format: 'esm';
@@ -71,16 +71,16 @@ format: hint === 'service-worker' ? 'cjs' : 'esm';
 ```
 
 - Save the files
-- Go to the root of the app in the CLI
-- Run the following and wait for it to finish creating the patch
+- In a terminal, go to the root of the app
+- Run this and wait for it to create the patch
 
 ```bash
 node_modules/.bin/patch-package wrangler
 ```
 
-This will create a patch file in `patches/warngler+{version}.patch`. It will look something like the following:
+That creates a patch file at `patches/wrangler+{version}.patch`. It looks something like this:
 
-> Do not copy the following code. It is incomplete and for reference only.
+> Don't copy this. It's incomplete and only here for reference.
 
 ```diff
 diff --git a/node_modules/wrangler/src/entry.ts b/node_modules/wrangler/src/entry.ts
@@ -114,7 +114,7 @@ index 622e617..0090fbd 100644
 
 ### Part 2
 
-- Now add the following script in `package.json`:
+- Add this script to `package.json`:
 
 ```json
 "scripts": {
@@ -123,7 +123,7 @@ index 622e617..0090fbd 100644
 }
 ```
 
-This will ensure that `wrangler` is always patched correctly after each `npm install`.
+Now `wrangler` gets patched again after every `npm install`.
 
 ### References
 

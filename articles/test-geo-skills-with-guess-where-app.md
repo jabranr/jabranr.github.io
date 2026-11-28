@@ -4,46 +4,46 @@ title: Test your geo skills with Guess Where? app
 date: 2015-09-07 8:00:00
 categories: articles
 tags: ['articles', Google Maps, Mapping, Geography, Quiz, Education, World Capitals]
-excerpt: 'Test your geo skills with Guess Where? app. Guess name of the unmarked capital from given options. You can also choose a region or play quiz for whole world.'
+excerpt: 'Guess Where? shows you an unmarked map of a capital city and asks you to pick its name. Play a single region or the whole world.'
 permalink:
 thumbnail: assets/images/guess_where_quiz_app.png
 comment: true
 private: false
 ---
 
-A week ago I came across an interesting [geo quiz by Telegraph](http://www.telegraph.co.uk/travel/citybreaks/11825481/Quiz-Can-you-identify-these-cities.html). The quiz that used 15 static unmarked map views of famous capitals from around the world - requires you to guess the name of those capitals - ultimately challenging your geographical skills. Despite being maps enthusiast, I could only guess 6 correctly out of 15. I would blame it on playing it straight after waking up in the morning.
+A week ago I came across a [geo quiz in the Telegraph](http://www.telegraph.co.uk/travel/citybreaks/11825481/Quiz-Can-you-identify-these-cities.html). It shows 15 static, unmarked maps of well known capitals and asks you to name each one. I love maps and still only got 6 out of 15. I'm blaming it on playing straight after I woke up.
 
-Nevertheless, I immediately thought, how great it would be to have a live, interactive and dynamic version of it. Well, I also thought why not build it. So here it is at [http://jabran.me/guess-where/](http://jabran.me/guess-where/) Go ahead and give it a go!
+My first thought was that a live, interactive version would be great. My second was that I could build it. So I did: [http://jabran.me/guess-where/](http://jabran.me/guess-where/). Give it a go.
 
-### Technical side:
+### How it's built
 
-The app is based on following technologies:
+The app uses:
 
-- FontAwesome - for awesome font based icons
-- Bootstrap - for overall styling
-- JavaScript - for general purpose and interactions
-- Google Maps API - for wonderful enriched dynamic maps
-- jQuery - for DOM manipulation
+- Google Maps API for the maps
+- JavaScript for the game logic and interactions
+- jQuery for DOM manipulation
+- Bootstrap for styling
+- FontAwesome for icons
 
-To keep the development, deployment and maintenance at ease, I have also incorporated following technologies:
+For development, deployment and maintenance I added:
 
-- Git - for version control
-- Github - for convenient collaboration and hosting
-- Sass - for customizing the Bootstrap Sass and custom CSS
-- Bower - for Frontend resource management
-- Grunt/NPM - for automatic workflow, builds and deployment
+- Git for version control
+- GitHub for hosting and collaboration
+- Sass to customise Bootstrap and write my own CSS
+- Bower to manage frontend packages
+- Grunt and npm for the build and deployment workflow
 
-Well, that looks like a long list and probably an overkill for a one page app but it is pretty much a default setup I would use for any such app.
+That's a long list for a one page app and probably overkill, but it's the setup I use by default for anything like this.
 
-### Collaboration:
+### Contributing
 
-The code of app is open source and [available at Github](https://github.com/jabranr/guess-where/) to fork, collaborate or just view under MIT license. You will need followings pre-installed to get going with it:
+The code is open source under the MIT license and [on GitHub](https://github.com/jabranr/guess-where/), so you can fork it, contribute or just read it. You'll need these installed:
 
 - Node
 - Sass
 - Grunt
 - Bower
 
-Fork the repository using `git clone https://github.com/jabranr/guess-where.git`. Once ready, use `grunt` for development workflow and `grunt build` for production build. If you have something to fix or add, then please do not make a production build but open a pull request with only development changes.
+Clone the repository with `git clone https://github.com/jabranr/guess-where.git`. Run `grunt` while developing and `grunt build` for a production build. If you send a fix or a feature, please don't include a production build. Open a pull request with just the development changes.
 
 Happy guessing!
