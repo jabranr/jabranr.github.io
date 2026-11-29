@@ -4,14 +4,14 @@ title: Dev workspace setup on Linux (Ubuntu) with Terminator, Oh My ZSH and Coba
 date: 2015-11-18 8:00:00
 categories: articles
 tags: ['articles', Linux, Ubuntu, Terminator, Terminal, Shell, ZSH, Oh My ZSH]
-excerpt: 'Set up Ubuntu 14.4 LTS with Terminator, Oh My ZSH and the Cobalt2 theme.'
+excerpt: 'Set up Ubuntu 14.04 LTS with Terminator, Oh My ZSH and the Cobalt2 theme.'
 permalink:
 thumbnail: assets/images/terminator_ubuntu_14_4_lts_cobalt2_oh_my_zsh.png
 comment: true
 private: false
 ---
 
-I recently joined [Rated People](http://ratedpeople.com) as a frontend web developer, which moved me from OS X to Linux. I now spend most of the day on an office PC running Ubuntu 14.4 LTS instead of my own MacBook Pro, so one of the first jobs was to set it up like my machine at home.
+I recently joined [Rated People](http://ratedpeople.com) as a frontend web developer, which moved me from OS X to Linux. I now spend most of the day on an office PC running Ubuntu 14.04 LTS instead of my own MacBook Pro, so one of the first jobs was to set it up like my machine at home.
 
 Mathew White, a senior developer on the team, recommended [Terminator](https://apps.ubuntu.com/cat/applications/precise/terminator/). It replaces the default Terminal app, much like [iTerm2 does on OS X](https://www.iterm2.com/).
 
@@ -19,9 +19,9 @@ Mathew White, a senior developer on the team, recommended [Terminator](https://a
 
 Source: [Gnome Terminator](https://gnometerminator.blogspot.com)
 
-Next I wanted to liven up Terminator's default UI, which I find a bit dull. That meant switching the shell from Bash to ZSH and customising it with Oh My ZSH. I also wanted to keep using the [Cobalt2 colours by Wesbos](https://github.com/wesbos/cobalt2), but there was no official version for Terminator. A quick search turned up Mark Badolato's [Cobalt2 config file for Terminator](https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/terminator/Cobalt2.config). After that it was just a matter of putting the pieces together. Here are the steps I followed on Ubuntu 14.4 LTS. At the end your shell should look something like this.
+Next I wanted to liven up Terminator's default UI, which I find a bit dull. That meant switching the shell from Bash to ZSH and customising it with Oh My ZSH. I also wanted to keep using the [Cobalt2 colours by Wesbos](https://github.com/wesbos/cobalt2), but there was no official version for Terminator. A quick search turned up Mark Badolato's [Cobalt2 config file for Terminator](https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/terminator/Cobalt2.config). After that it was just a matter of putting the pieces together. Here are the steps I followed on Ubuntu 14.04 LTS. At the end your shell should look something like this.
 
-<img src="../../assets/images/terminator_ubuntu_14_4_lts_cobalt2_oh_my_zsh.png" class="img-responsive" alt="Terminator on Ubuntu 14.4 LTS with Cobalt2 and Oh My ZSH" />
+<img src="../../assets/images/terminator_ubuntu_14_4_lts_cobalt2_oh_my_zsh.png" class="img-responsive" alt="Terminator on Ubuntu 14.04 LTS with Cobalt2 and Oh My ZSH" />
 
 ## Installation
 
@@ -132,7 +132,7 @@ Open the Terminator config file:
 $ nano ~/.config/terminator/config
 ```
 
-Paste it (Ctrl Shift v) just below the `[[default]]` block, indented with spaces to match. Save (Ctrl x) and confirm the changes and filename to exit. Restart Terminator, right click anywhere in it and choose Preferences. On the Profiles tab, select Cobalt2. Terminator on Ubuntu 14.4 LTS is now running the Cobalt2 theme.
+Paste it (Ctrl Shift v) just below the `[[default]]` block, indented with spaces to match. Save (Ctrl x) and confirm the changes and filename to exit. Restart Terminator, right click anywhere in it and choose Preferences. On the Profiles tab, select Cobalt2. Terminator on Ubuntu 14.04 LTS is now running the Cobalt2 theme.
 
 Extra: you can change the prompt too. I swapped the default cross for a heart. To do that, edit the Cobalt2 theme file.
 

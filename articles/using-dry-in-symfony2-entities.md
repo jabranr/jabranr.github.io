@@ -261,11 +261,12 @@ Anything you add to `BaseEntity` is inherited by every entity that extends it. F
   ...
 ```
 
-Add this helper to `BaseEntity` and those 3 lines become 1:
+Add this helper to `BaseEntity` and the `persist` and `flush` calls become a single `save`:
 
 ```php
 <?php namespace Foo\Bar\Entity;
 
+use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -282,7 +283,7 @@ class BaseEntity {
      * @throws \RunTimeException
      * @return void
      */
-    protected function save(EntityManager $em) {
+    public function save(EntityManager $em) {
       if (!$em instanceof EntityManager) {
         throw new \RunTimeException(
           sprintf('Expected an instance of  Doctrine\ORM\EntityManager but got "%s"', gettype($em)), 400
@@ -296,7 +297,7 @@ class BaseEntity {
     ...
 ```
 
-Then call `save` in the controller:
+It has to be `public` so the controller can call it. Pass it the entity manager:
 
 ```php
 <?php
@@ -305,7 +306,8 @@ Then call `save` in the controller:
   $user->setName('Foo');
   $user->setEmail('foo@bar.co');
 
-  $user->save();
+  $em = $this->getDoctrine()->getEntityManager();
+  $user->save($em);
   ...
 ```
 
@@ -316,7 +318,7 @@ Then call `save` in the controller:
   $addr->setStreet('Foo Road');
   $addr->setTown('Fondon');
 
-  $addr->save();
+  $addr->save($em);
   ...
 ```
 

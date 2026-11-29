@@ -100,7 +100,7 @@ $ git reset --soft HEAD~{n}
 `n` is how many commits to undo. Their changes stay staged. When you've made the extra changes, commit again and reuse the old message with:
 
 ```bash
-$ git commit -c ORIG_MSG
+$ git commit -c ORIG_HEAD
 ```
 
 ### A nicer Git log
@@ -108,7 +108,7 @@ $ git commit -c ORIG_MSG
 My favourite log command combines a few flags to show the history as a graph:
 
 ```bash
-$ git log -{n} --oneline --stats --color --graph --pretty
+$ git log -{n} --oneline --stat --color --graph --pretty
 ```
 
 `n` is the number of commits to show.
