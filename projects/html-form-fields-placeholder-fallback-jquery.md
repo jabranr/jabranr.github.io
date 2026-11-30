@@ -4,25 +4,23 @@ title: Form field placeholder fallback support
 date: 2014-01-30 08:00:00
 tags: projects
 excerpt: >
-  This jQuery plugin uses form field placeholder attribute to provide a fallback support for incompatible browsers.
+  A jQuery plugin that brings form field placeholders to browsers that don't support them.
 code: https://github.com/jabranr/jquery.placeholderfallback.js
 private: false
 thumbnail: assets/images/projects/placeholder-fallback.png
 featured: true
 ---
 
-HTML Form fields placeholders can be very useful in terms of providing accessibility as well as saving space on field labels. Unfortunately not all browsers support it &ndash; especially when providing a support for user coming from older versions of Microsoft Internet Explorer. To tackle this issue and automate the support, I created this small jQuery plugin that takes care of placeholders for form fields in incompatible browsers.
+Placeholders on form fields help with accessibility and save you space on labels. Older browsers don't support them, though, and older versions of Internet Explorer were the usual problem. I wrote this small jQuery plugin to fill in placeholders on browsers that lack them.
 
-To use the plugin, simple follow the steps in following example.
-
-- Add script reference to `jQuery` and plugin files in `head` section of HTML document.
+Add `jQuery` and the plugin to the `head` of your page.
 
 ```html
 <script src="path/to/jQuery.js"></script>
 <script src="path/to/jquery.placeholderfallback.js"></script>
 ```
 
-- Then call the `placeholderfallback()` plugin for form fields where falback support is required. You can link the form fields using any usual element identity attribute such as `id`, `class` or element itself.
+Then call `placeholderfallback()` on the fields that need it. Any normal selector works: an `id`, a `class` or the element itself.
 
 ```javascript
 $('#firstNameField').placeholderfallback();
@@ -30,11 +28,11 @@ $('.first-name-field').placeholderfallback();
 $('input[type=text]').placeholderfallback();
 ```
 
-Latter will provide fallback support to all `input` fields with `text` attribute. However, if you need to call the fallback support for multiple elements then you can pass multiple `id` and/or `class` like so.
+The last one covers every `input` with a `text` type. To target several fields at once, pass multiple ids or classes.
 
 `$('#firstNameField, #lastNameField, #emailField').placeholderfallback();`
 
-Here is detailed example use:
+A fuller example:
 
 ```html
 <form>
@@ -52,4 +50,4 @@ Here is detailed example use:
 <![endif]-->
 ```
 
-Finally, in this detailed example, we have wrapped the plugin call between [Internet Explorer conditional tags](<http://msdn.microsoft.com/en-gb/library/ms537512(v=vs.85).aspx>) so it only works when it actually is required.
+The plugin call sits inside [Internet Explorer conditional comments](<http://msdn.microsoft.com/en-gb/library/ms537512(v=vs.85).aspx>), so it only runs on the browsers that need it.

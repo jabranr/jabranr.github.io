@@ -4,34 +4,34 @@ title: Building childcare vouchers business directory
 date: 2023-02-21 01:00:00
 categories: articles
 tags: ['articles', 'childcare', 'vouchers', 'directory', 'pay with childcare voucher']
-excerpt: Summary of various steps involved to build a business directory accepting childcare vouchers as payment
+excerpt: How I built a directory of businesses that take childcare vouchers as payment.
 comment: true
 private: false
 ---
 
-As a parent, if you had the chance to enrol yourself on the Childcare Vouchers scheme, you might have also been wondering about spending all those vouchers now. I have struggled to find businesses that would accept payment with vouchers. So my [wife, Ruby](https://hennabyruby.com) and I came up with an idea to help myself and all of you.
+If you're a parent who signed up to the Childcare Vouchers scheme, you may be wondering where to spend them all. I've struggled to find businesses that accept them, so my [wife, Ruby](https://hennabyruby.com), and I came up with something to help us and everyone else in the same spot.
 
 ## What is the Childcare Voucher scheme?
 
-The childcare vouchers scheme is a way to save money by sacrificing a portion of your pre-tax salary every month. Many providers will manage those savings and payments to different businesses. The scheme was closed on 4 October 2018 for new joiners. Since then alternative options are available such as [tax-free childcare](https://www.gov.uk/get-tax-free-childcare) and [universal credit](https://www.gov.uk/universal-credit).
+With childcare vouchers you give up part of your pre-tax salary each month and save on tax. Various providers hold the savings and pay the businesses you use. The scheme closed to new joiners on 4 October 2018. Since then the alternatives are [tax-free childcare](https://www.gov.uk/get-tax-free-childcare) and [universal credit](https://www.gov.uk/universal-credit).
 
-Spending or redeeming childcare vouchers can be a challenging task. You need to find a business that offers suitable childcare/activities and accepts childcare vouchers as payment. Unfortunately, there is no public list or directory of those businesses so it's quite difficult to find them.
+Spending the vouchers is the hard part. You need a business that offers the childcare or activity you want and takes vouchers as payment, and there's no public list of them.
 
-Though there is an abundance of businesses offering holiday camps, after-school clubs and other types of activities. Sadly, not all of them accept childcare vouchers as payment. From my personal experience, some of those didn't even know about the scheme.
+There are loads of holiday camps, after-school clubs and other activities, but not all of them take vouchers. In my experience some hadn't even heard of the scheme.
 
-My wife and I had quite a difficult time finding suitable activities during the last summer holidays for our 6 years old. Searching on the internet only leads to information about the scheme. A few forums such as Netmums had some information about businesses but it was location-centric.
+Last summer holidays we struggled to find activities for our 6 year old. Searching online only turned up information about the scheme itself. A few forums like Netmums mentioned some businesses, but only for particular areas.
 
-This led us to the idea to create this directory where anyone can find a list of those businesses that accept childcare vouchers payment.
+So we decided to build a directory where anyone can find businesses that take childcare vouchers.
 
 Enter [https://childcare-vouchers.uk](https://childcare-vouchers.uk) 🚀
 
 ## Technical stuff
 
-I had a lot of fun creating this platform. I wanted to keep the tech stack to a minimum and the portal as accessible as possible. Here I cover the technical side of things in building this platform.
+I had a lot of fun building it. I wanted a minimal tech stack and a site that's as accessible as possible.
 
 ### Goals
 
-The basic goals to achieve were:
+The goals were to:
 
 - show a list of businesses
 - show an option to add a business
@@ -41,16 +41,16 @@ The basic goals to achieve were:
 
 ### Tech stack
 
-This is a straightforward site with most of its content changed rarely. [Eleventy](https://www.11ty.dev), a static site generator could not be any more perfect tool for it.
+It's a simple site and most of its content rarely changes, so [Eleventy](https://www.11ty.dev), a static site generator, was a perfect fit.
 
-There are two types of businesses dataset required to build the directory.
+The directory needs two sets of businesses:
 
-- Businesses who manage the Childcare Vouchers – I am calling them "providers".
-- Businesses who accept payment with Childcare Vouchers – I am calling them "consumers".
+- Businesses that manage childcare vouchers. I call them "providers".
+- Businesses that accept childcare vouchers as payment. I call them "consumers".
 
-The data for both providers and consumers live in the `_data` directory and it is directly fed into the build lifecycle of Eleventy.
+Both live in the `_data` directory and feed straight into Eleventy's build.
 
-Here is a pseudo structure:
+Roughly:
 
 ```text
 |_data/
@@ -59,28 +59,28 @@ Here is a pseudo structure:
  |-- consumers-list/
 ```
 
-The `consumers.js` is a NodeJS script that gets the list of JSON files from `_data/consumers-list/` sub-directory. Those JSON files are generated as a result of form submission by anyone to add a new business.
+`consumers.js` is a Node.js script that reads the JSON files in `_data/consumers-list/`. Each of those files comes from someone submitting the form to add a business.
 
 #### Adding a business
 
-Anyone can add a business to this directory by filling in a short form.
+Anyone can add a business by filling in a short form.
 
 <img src="../../assets/images/childcare_vouchers_add_business.png" alt="Traffic graph for childcare-vouchers.uk website" />
 
-I didn't want to keep separate storage for the data submitted by the users. I took some inspiration from the [Eleventy community repository](https://github.com/11ty/11ty-community/) but with some twist.
+I didn't want a separate database for submissions. I borrowed the approach of the [Eleventy community repository](https://github.com/11ty/11ty-community/), with a twist:
 
-- a user will fill out a form on the site to add new business
-- it gets validated client-side before submission
-- it gets validated server-side after submission (Cloudflare functions)
-- the successful submission creates a new issue in the GitHub repository with the submitted details
+- someone fills in the form on the site
+- it's validated in the browser before it's sent
+- it's validated again on the server (Cloudflare Functions)
+- a valid submission opens a new issue in the GitHub repository with the details
 
-It makes use of [GitHub API](https://docs.github.com/en/rest). I get the notification and review the submission manually. I label it as _approved_ if this is all good to go.
+That uses the [GitHub API](https://docs.github.com/en/rest). I get a notification, review the submission by hand, and label it _approved_ if it's fine.
 
-> I would love to automate this at some point when and if it gets out of hand.
+> If it ever gets out of hand I'd like to automate this too.
 
 #### Build and deployment
 
-This kick starts the GitHub actions pipeline that:
+The label starts a GitHub Actions pipeline that:
 
 - checks for data integrity
 - checks for a duplicate entry based on the website URL and phone number
@@ -88,14 +88,14 @@ This kick starts the GitHub actions pipeline that:
 - commits changes back into the repository
 - closes the issue with a comment
 
-If data integrity fails or a duplicate is found then no new JSON file is created but the issue is closed without any further actions.
+If the data check fails or it's a duplicate, no JSON file is created and the issue is just closed.
 
-On successful new JSON file entry, it triggers the Cloudflare Pages build process to build the site. Then it is deployed with the new entries. The process is fully automated except for the reviewing part. There are only a couple of page templates in it and the UI is kept very simple and responsive. I used [Tailwind CSS](https://tailwindcss.com) for styling because it enabled rapid development to get the MVP out as quickly as possible.
+A new JSON file triggers a Cloudflare Pages build, and the site deploys with the new entry. Everything apart from the review is automated. There are only a couple of page templates, and the UI is simple and responsive. I used [Tailwind CSS](https://tailwindcss.com) for styling because it let me get the MVP out quickly.
 
-Here is a screenshot of steady increasing traffic from organic search results.
+Traffic from organic search has been growing steadily:
 
 <img src="../../assets/images/childcare_vouchers_traffic.png" alt="Traffic graph for childcare-vouchers.uk website" />
 
-I enjoyed building this simple, fun, helpful and adventurous project. I hope that this little side project will benefit many more.
+I enjoyed building this little side project, and I hope it helps a lot of parents.
 
 Visit it at [https://childcare-vouchers.uk](https://childcare-vouchers.uk)

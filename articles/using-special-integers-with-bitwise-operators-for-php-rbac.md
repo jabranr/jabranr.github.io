@@ -4,16 +4,16 @@ title: 'Using Special Integers with Bitwise Operators for PHP RBAC'
 date: 2013-10-11 07:00:00
 categories: articles
 tags: ['articles', Binary, Bitwise Operators, CMS, GitHub, PHP, RBAC, Role-Based Access Control]
-excerpt: 'Ever wondered how different type of roles and permissions in a system are handled? Well, using bitwise operators can be one of the methods. But this article is more about getting a list of required integers that would make Bitwise operator work properly.'
+excerpt: 'Bitwise operators are one way to handle roles and permissions. This post is mostly about generating the list of integers that make them work.'
 comment: true
 private: false
 ---
 
-Recently, while working on a project that incorporates a custom Content Management System (CMS), I came across building the complex system of [Role-Based Access Control (RBAC)](http://en.wikipedia.org/wiki/RBAC). The core base of these Roles were the permissions of various types i.e. create, modify, remove, read-only etc.
+I've been working on a project with a custom content management system (CMS), and part of it was a [role-based access control (RBAC)](http://en.wikipedia.org/wiki/RBAC) system. Each role is built from permissions such as create, modify, remove and read-only.
 
-The very first method that came to my mind to build this system was from a book I read a couple of years ago titled as [PHP and MySQL Create Modify Reuse](http://www.wrox.com/WileyCDA/WroxTitle/productCd-0470192429.html) published by Wrox Press. This method included the clever use of [Bitwise Operations](http://en.wikipedia.org/wiki/Bitwise_operation) to assign one or more permissions to a Role. This was probably the first time when I was interested in Binary system of computing.
+The first approach I thought of came from a book I read a couple of years ago, [PHP and MySQL Create Modify Reuse](http://www.wrox.com/WileyCDA/WroxTitle/productCd-0470192429.html) from Wrox Press. It uses [bitwise operations](http://en.wikipedia.org/wiki/Bitwise_operation) to give a role one or more permissions. That book was probably what first got me interested in binary.
 
-Since I had more than 12 types of permissions to assign to various Roles, I thought it would be useful to have a list of special integers in hand. So I made following small PHP function and ran it through browser to get the list of special integers.
+I had more than 12 permissions to hand out across roles, so I wanted the list of special integers ready. I wrote this small PHP function and ran it in the browser to print them.
 
 ```php
 /\*\*
@@ -36,11 +36,11 @@ Since I had more than 12 types of permissions to assign to various Roles, I thou
 
 ```
 
-I thought it might also be helpful for anyone else so I have put it on [Github Gist](https://gist.github.com/jabranr/7406258). Please feel free to use it to do wonders.
+It's on [GitHub Gist](https://gist.github.com/jabranr/7406258) if it's useful to you.
 
-### So what exactly are special integers?
+### What are special integers?
 
-Special integers are special in way because they are power of 2 i.e. `2, 4, 8, 16` and so on. These special integers return amazing outcome due to their Binary structure when they are used with Bitwise operators. By analysing the following list of integers you can see that these integers (1, 2, 4, 8, 16) have only one digit “1” in their structure when converted to Binary.
+They're powers of 2: `2, 4, 8, 16` and so on. In binary each of them has exactly one "1", which is what makes them useful with bitwise operators. You can see it in the list below for 1, 2, 4, 8 and 16.
 
 ```text
 1 – 0000 0001
@@ -61,7 +61,7 @@ Special integers are special in way because they are power of 2 i.e. `2, 4, 8, 1
 16 – 0001 0000
 ```
 
-So basically when used with Bitwise AND and OR operators, they provide very unique results. For example:
+Because no two of them share a bit, combining them with bitwise AND and OR gives results you can always pull apart again. For example:
 
 ```text
 0000 0001 — 1
@@ -85,4 +85,4 @@ results
 0000 0011 = 3
 ```
 
-Pretty interesting! Hope this was informative. Happy programming!
+OR combines permissions into one number, and AND checks whether a given permission is in it.

@@ -4,26 +4,26 @@ title: Sum of consecutive numbers (Maths series)
 date: 2025-10-19 09:00:00
 categories: articles
 tags: ['articles', 'maths', 'programming', 'formulas', 'algorithm', 'sum']
-excerpt: Documenting my journey of re-learning maths by teaching and helping my son for his 11+ test. Here I learn how to find sum of given consecutive numbers.
+excerpt: I'm re-learning maths while helping my son prepare for his 11+ test. This one is about adding up a run of consecutive numbers.
 comment: false
 private: false
 ---
 
 > ### Maths meets programming
 >
-> Helping my son prepare for the 11+ test reignited my interest in maths. With over couple of decades in programming, I naturally started applying what I was learning—turning formulas into code. This blog is my way of documenting that journey.
+> Helping my son prepare for the 11+ test got me interested in maths again. I've been programming for over 20 years, so I kept turning the formulas we covered into code. These posts are my notes from that.
 >
-> > These are simple problems, often solved and available on coding platforms, but this is my personal exploration of learning and implementation.
+> > These problems are simple and you'll find them solved on plenty of coding sites. This is just me working through them.
 
-To find sum of `n` given numbers. For example, `1,2,3,4,5` will be `1 + 2 + 3 + 4 + 5 = 15`.
+The task: add up `n` consecutive numbers. For `1,2,3,4,5` that's `1 + 2 + 3 + 4 + 5 = 15`.
 
 ### Problem
 
-It looks easy for small list of numbers but quickly becomes a difficult task as list grows.
+With five numbers it's easy. With a few hundred it gets tedious fast.
 
 ### Solution
 
-To find the sum of numbers like `1, 2, 3, ..., n`, the quickest thought was to loop through numbers but instead of looping through them, use this elegant formula:
+My first thought for `1, 2, 3, ..., n` was to loop through the numbers. You don't need to. This formula does it in one step:
 
 <math>
   <mrow>
@@ -45,9 +45,9 @@ To find the sum of numbers like `1, 2, 3, ..., n`, the quickest thought was to l
   </mrow>
 </math>
 
-> where `n` is the largest number in the list i.e. for `1,2,3,4...100`, n = 100`
+> `n` is the largest number in the list, so for `1,2,3,4...100`, `n = 100`.
 
-Here’s a small JavaScript method:
+In JavaScript:
 
 ```js
 function sum(...args) {
@@ -56,7 +56,7 @@ function sum(...args) {
 }
 ```
 
-**Example:**
+Example:
 
 ```js
 sum(1, 2, 3, 4, 5); // 15

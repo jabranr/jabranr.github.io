@@ -18,58 +18,58 @@ tags:
     'Ubuntu',
     'Linux',
   ]
-excerpt: 'Set up an automaic backup cron job and host data using version control'
+excerpt: 'Back up a MySQL database every day with a cron job and keep the backups in a private Git repository.'
 permalink:
 thumbnail:
 comment: true
 private: false
 ---
 
-> This walk-through is based on Ubuntu 12LTS+ to backup MySQL databases. It may be usable to backup other type of databases with additional to no tweaks. Use this as guidelines only and always try on a dummy database before setting it up on a production database. Of course by all means trying it is completely at your own risk.
+> This walk-through backs up MySQL databases on Ubuntu 12 LTS or later. Other databases may work with few or no changes. Treat it as a guide, try it on a dummy database before a production one, and use it at your own risk.
 
-If your work involves a database or collection of databases there are high chances that you need to create backups on regular basis to make sure you do not loose any valuable data. Setting up an automatic backup task is probably the most easiest way of making sure that everything is in order. One of the ways is to setup a cron job for such a task that would run at specific intervals.
+If you work with databases, you need regular backups so you don't lose data. Automating them is the easiest way to make sure they happen, and a cron job that runs at set times is one way to do that.
 
-Another concern in this automated task is to where to store such valuable data and most easy way to restore it when required. Using a private Git respository on one of the services ([Bitbucket](https://bitbucket.org) / [GitLab](https://gitlab.com) / [Github](https://github.com)) is a cheap, secure and efficient way.
+You also need somewhere to keep the backups that makes them easy to restore. A private Git repository on [Bitbucket](https://bitbucket.org), [GitLab](https://gitlab.com) or [GitHub](https://github.com) is cheap, secure and works well.
 
-## Setup a cron user
+## Set up a cron user
 
-Let's start with creating a special MySQL user called `cron_user` but you can name it anything you like. Login into MySQL by replacing USER with your username:
+First create a MySQL user for the job. I've called it `cron_user`, but any name works. Log in to MySQL, replacing USER with your username:
 
 ```bash
 $ mysql -u USER -p
 ```
 
-Create a new user with password (always use a strong password and make sure to save it to safe place before moving forward):
+Create the user with a password. Use a strong one and save it somewhere safe before you carry on:
 
 ```bash
 $ CREATE USER 'cron_user'@'localhost' IDENTIFIED BY 'someStrongPassword';
 ```
 
-Now grant only specific privileges to this user and flush privileges to bring all changes in effect:
+Grant it only the privileges it needs, then flush privileges so the changes take effect:
 
 ```bash
 $ GRANT SELECT,LOCK TABLES, EVENT, TRIGGER, SHOW VIEW PRIVILEGES ON *.* TO 'cron_user'@'localhost';
 $ FLUSH PRIVILEGES;
 ```
 
-Our `cron_user` is ready for use now.
+`cron_user` is ready.
 
-## Setup local and remote repository
+## Set up the local and remote repositories
 
-Now create a fresh empty repository now on any of above mentioned services and name is `database-backups`. Now `ssh` to your server using any Terminal app and make a backup directory at `/home/backup` and `cd` into it.
+Create a new empty repository called `database-backups` on whichever service you use. Then `ssh` into your server, make a backup directory under `/home/backup` and `cd` into it.
 
 ```bash
 $ mkdir -p /home/backup/database-backups && cd /home/backup/database-backups
 ```
 
-Create a shell script file and make it executable.
+Create a shell script and make it executable.
 
 ```bash
 $ touch cron_backup.sh
 $ chmod +x cron_backup.sh
 ```
 
-Add Git and add remote repository.
+Initialise Git and add the remote.
 
 ```bash
 $ git init
@@ -79,15 +79,15 @@ $ git commit -am 'Add files'
 $ git push -u origin HEAD
 ```
 
-## Setup cron script
+## Write the cron script
 
-Use any of your favourite editor to edit the file. Here I am using `nano`.
+Open the file in your editor of choice. I'm using `nano`.
 
 ```bash
 $ nano cron_backup.sh
 ```
 
-Add following script, save and exit of editor (CTRL x).
+Add this script, then save and exit (CTRL x).
 
 ```bash
 #!/bin/sh
@@ -127,30 +127,30 @@ ${GIT} commit -m "Automatic backup - $FULLDATE"
 ${GIT} push origin HEAD
 ```
 
-Let's go through what each line does in this script:
+What it does, line by line:
 
-- `#!/bin/sh` tells that this script will use shell from this path
-- Next block sets different values in variables so we can reuse those in script. Here you will only need to update `DB_NAME` for your database name and `CRON_USER` with your specially created cron user name.
-- `${GIT} status` checks for current status of the repository
-- `${GIT} pull` performs fetch and pull to get latest from remote
-- `${MYSQL_DUMP} -u "$CRON_USER" $DB_NAME > $TEMP_BACKUP & wait` performs a MySQL dump and save it as a temporary file.
-- Next block of script checks if a directory exists and if not then creates it. To keep the backup structured we setup directories in {year}/{month}/ format.
-- `tar -cvzf $BACKUP_DIR/$DB_NAME-$NOW-sql.tar.gz $TEMP_BACKUP` compresses and saves the temporary MySQL dump file with dated name. This shall save us a massive amount of space as repository grows bigger with each backup.
-- `rm -f $TEMP_BACKUP` removes the original MySQL dump file as we do not want duplicates.
-- Next block literally adds the newly created backup file to version control and commit with a dated message before it pushes it back to remote.
+- `#!/bin/sh` runs the script with the shell at that path.
+- The next block sets variables used later in the script. You only need to change `DB_NAME` to your database name and `CRON_USER` to the cron user you created.
+- `${GIT} status` checks the state of the repository.
+- `${GIT} pull` fetches and merges the latest from the remote.
+- `${MYSQL_DUMP} -u "$CRON_USER" $DB_NAME > $TEMP_BACKUP & wait` dumps the database to a temporary file.
+- The next block creates a `{year}/{month}/` directory if it doesn't exist, to keep the backups organised.
+- `tar -cvzf $BACKUP_DIR/$DB_NAME-$NOW-sql.tar.gz $TEMP_BACKUP` compresses the dump and saves it with a dated name. That saves a lot of space as the repository grows with each backup.
+- `rm -f $TEMP_BACKUP` deletes the uncompressed dump so you don't keep two copies.
+- The last block adds the new backup to Git, commits it with a dated message and pushes it to the remote.
 
-Running this short script will dump the specified database, gzip it using `tar` and then add it to a Git repository before updating to remote. But to make this script work, we need to make sure that some settings are in place.
+So the script dumps the database, compresses it with `tar`, commits it and pushes it. It needs a couple more things set up before it works.
 
-## Setup `mysqldump` credentials
+## Set up `mysqldump` credentials
 
-As you may have noticed that you did not have to enter any password for MySQL `CRON_USER`. If we run this script now, it will fail and return an authentication error. We could create user with no password and avoid this error but we should not have a MySQL user interacting with database without an empty or no password &ndash; as it would a serious security risk even though this user has limited permissions. To make sure that `mysqldump` does not return an authentication error, let's create a file `.my.cnf` at user root level.
+You may have noticed the script never gives a password for `CRON_USER`. Run it now and it fails with an authentication error. You could create the user without a password, but you shouldn't let any MySQL user touch the database without one. It's a serious security risk even with limited permissions. Instead, create a `.my.cnf` file in your home directory so `mysqldump` can authenticate.
 
 ```bash
 $ cd
 $ nano ~/.my.cnf
 ```
 
-Add following credentials to this file.
+Add the credentials:
 
 ```bash
 [mysqldump]
@@ -158,7 +158,7 @@ user=CRON_USER_NAME
 password=CRON_USER_PASSWORD
 ```
 
-Make sure to update `CRON_USER_NAME` and `CRON_USER_PASSWORD` with correct credentials. Save and exit the editor (CTRL x). Now we have fixed the authentication issue. If we have run the script now by issuing following command, we can see our remote repository being updated with a file of fresh backup.
+Replace `CRON_USER_NAME` and `CRON_USER_PASSWORD` with the real credentials, then save and exit (CTRL x). That fixes the authentication error. Run the script now and a fresh backup appears in the remote repository.
 
 ```bash
 $ ./cron_backup.sh
@@ -166,20 +166,20 @@ $ ./cron_backup.sh
 
 Reference: [Stackoverflow](http://stackoverflow.com/questions/9293042/mysqldump-without-the-password-prompt)
 
-## Setup cron job
+## Set up the cron job
 
-Our next step is to setup a cron job so this script runs a specific time automically. Issue following command to edit the cron job file.
+Last, schedule the script with cron. Open the crontab:
 
 ```bash
 $ crontab -u USER -e
 ```
 
-Replace `USER` with correct user name who has the permissions to repository and the backup directory. This shall open the cron job file in an editor. Navigate to the end of the file and add following line.
+Replace `USER` with the user that has access to the repository and the backup directory. In the editor that opens, add this line at the end:
 
 ```bash
 @daily cd /home/backup/database-backups; /home/backup/database-backups/cron_backup.sh > /dev/null 2>&1
 ```
 
-This line creates a daily cron job for midnight. It will change directory to `/home/backup/database-backups` and then run `cron_backup.sh`.
+That runs every day at midnight. It changes into `/home/backup/database-backups` and runs `cron_backup.sh`.
 
-[Here is a Gist](https://gist.github.com/jabranr/d4939b2b48fdcadc74765a3ed04d8157) for cron script.
+The script is also [on a Gist](https://gist.github.com/jabranr/d4939b2b48fdcadc74765a3ed04d8157).

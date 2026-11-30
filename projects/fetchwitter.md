@@ -4,11 +4,11 @@ title: Fetchwitter
 date: 2014-03-31 08:00:00
 tags: projects
 excerpt: >
-  Fetchwitter makes it easier to fetch Tweets from a Twitter API v1.1 and OAuth authentication/authorization.
+  Fetch Tweets from the Twitter API v1.1 without wrestling with OAuth yourself.
 code: http://j.mp/fetchwitter
 private: false
 thumbnail: assets/images/projects/fetchwitter.png
 featured: true
 ---
 
-Fetchwitter makes it easier to fetch Tweets from a Twitter API v1.1 and OAuth authentication/authorization
+Fetchwitter makes it easier to fetch Tweets from the Twitter API v1.1. It handles the OAuth authentication and authorisation for you.

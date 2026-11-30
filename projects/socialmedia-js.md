@@ -4,24 +4,24 @@ title: Socialmedia.js
 date: 2013-03-08 08:00:00
 tags: projects
 excerpt: >
-  Use JavaScript based SDKs for various social media platforms conveniently.
+  Load social media JavaScript SDKs without pasting the same snippet into every page.
 code: http://git.io/socialmedia.js
 private: false
 thumbnail: assets/images/projects/socialmedia.png
 featured: true
 ---
 
-Socialmedia.js enables JavaScript SDKs and associated social media functions in web pages and apps. This library helps to replace the tedious routine of retrieving the SDK codes from developers sections, read the instructions and then having same block of code in each page of your website. The simple methods to initialize Socialmedia.js library give you complete control over what particular social media service you want to use but also ends the worries of having the SDK code duplicated in your pages which may result in unexpected errors.
+Socialmedia.js loads social media JavaScript SDKs and their functions into web pages and apps. Normally you'd dig the SDK snippet out of each platform's developer section, read the instructions, and paste the same block into every page of your site. With Socialmedia.js you initialise only the services you want, and the SDK code isn't duplicated across pages, which is where odd errors tend to come from.
 
-From version 1.4.1, the library is rewritten completely from scratch. I also went on learning [CoffeeScript](http://coffeescript.org) for first time while rewriting the library and experience was awesome. The complete base code for the library is available at Github that also includes the development part in both [CoffeeScript and JavaScript](https://github.com/jabranr/Socialmedia/tree/master/dev). If you may find any inconsistencies, errors or bugs – you can report them in [repo’s issues](https://github.com/jabranr/Socialmedia/issues). If you would like to take part in development then please use the usual Github fork and pull request methods.
+I rewrote the library from scratch for version 1.4.1 and learned [CoffeeScript](http://coffeescript.org) while doing it. I enjoyed that a lot. The source is on GitHub, including the development files in both [CoffeeScript and JavaScript](https://github.com/jabranr/Socialmedia/tree/master/dev). Report bugs in the [repo's issues](https://github.com/jabranr/Socialmedia/issues), and if you want to contribute, fork it and send a pull request.
 
-I have written a [detailed documentation](https://github.com/jabranr/Socialmedia#documentation) on how to use the library and its methods associated with different social media services. To give you an idea on how easy it is to use – here is an example of using Google+ Share function.
+The [documentation](https://github.com/jabranr/Socialmedia#documentation) covers the library and the methods for each service. Here's the Google+ Share function as an example.
 
-Initialize the Google+ class and create a new instance.
+Create a new instance of the Google+ class.
 
 `var gplus = new Socialmedia.GooglePlus();`
 
-Let’s bind the `Google+ Share` action to a button’s click event.
+Bind the `Google+ Share` action to a button’s click event.
 
 ```javascript
 // Initialize Google+ SDK
@@ -47,9 +47,9 @@ gplusButton.addEventListener(
 );
 ```
 
-The `link` parameter takes in any link you like to share and `lang` parameter sets the Google+ interface language. If you do not provide any parameters then default value for `link` would be current page URL and for `lang` it would be `en` (English). Since this action is now bound with button click event, this will trigger a Google+ Share dialog with relevant data. That’s all it takes to setup the Google+ Share function.
+`link` is the URL to share and `lang` sets the language of the Google+ interface. Leave them out and `link` defaults to the current page URL and `lang` to `en` (English). Clicking the button now opens a Google+ Share dialog with that data.
 
 <img src="../../assets/images/google-plus-share-dialog-example.png" alt="" />
 <p class="help-block">An example of Google+ Share dialog on action call</p>
 
-You can also try a live demo of this library by using social media sharing links at end of this page.
+The sharing links at the end of this page use the library, so you can try it there.

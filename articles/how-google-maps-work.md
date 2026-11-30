@@ -4,26 +4,26 @@ title: 'Everything you need to know on how Google Maps work?'
 date: 2014-06-20 08:00:00
 categories: articles
 tags: ['articles', Google, Maps, StreetView, Earth, Live satellite images]
-excerpt: 'Informational article explaining Google mapping products and how they work. Also covers relevant Google products directly or indirectly involved.'
+excerpt: 'How Google Maps, Google Earth, Street View and Map Maker get their imagery and data, and why none of it is live.'
 permalink:
 thumbnail: assets/images/google-maps-logo.jpg
 comment: true
 private: false
 ---
 
-Perhaps not as you might have been thinking. Few years ago, I amazed my father by showing sattelite images of our home using [Google Maps](https://maps.google.com). The very first question was – are these live real time images, showing current state of this place? The answer was obvisouly no but I did explain how it works so to feed their curiosity. Similarly, majority of people using such products always wonder how this all stuff actually works. There are many who will go ahead and make their own perceptions over such things – taking that not enough explanations are out there to answer their queries.
+Probably not the way you think. A few years ago I amazed my father by showing him satellite images of our home on [Google Maps](https://maps.google.com). His first question was whether they were live, showing the place as it is right now. They weren't, of course, and I explained how it works. Most people who use these products wonder the same thing, and plenty fill in the answer themselves because there isn't much explanation out there.
 
-This informational article is based on my experience with Google Mapping products for last ~5+ years and covers major points on how these things work. This is also in relations to recent [terrorists attack at Karachi airport](http://www.bbc.co.uk/news/world-asia-27758032) especially after what it seems to be some people sharing the [screenshots of sattelite images taken from Google Maps](https://twitter.com/jabranr/status/475750198036402176) thinking if they were live images. Let’s start with what are Google Maps &amp; Google Earth.
+This post is based on my 5+ years with Google's mapping products and covers the main points of how they work. I'm writing it now because of the recent [terrorist attack at Karachi airport](http://www.bbc.co.uk/news/world-asia-27758032), after which some people shared [screenshots of satellite images from Google Maps](https://twitter.com/jabranr/status/475750198036402176) as if they were live. First, what Google Maps and Google Earth are.
 
-### Google Maps &amp; Google Earth
+### Google Maps and Google Earth
 
-Google Maps is a free web based service with geographical information and can be accessed by variety of methods and devices. The most interesting part is it’s static true color sattelite images of [Earth](http://google.com/maps), [Moon](http://google.com/moon), [Sky](http://google.com/sky) and [Mars](http://google.com/mars), interactive 360&deg; panoramas of Earth ([StreetView](http://google.com/maps/views)) and so on. Google Maps is also [available for mobile devices](https://www.google.com/mobile/maps/) – as well as in form of installable software known as [Google Earth](http://earth.google.com). There is also another platform called [Google Map Maker](http://mapmaker.google.com) where anyone can register to contribute to add or update the map data. Nevertheless, all these products are linked to each other in one or more ways.
+Google Maps is a free web service for geographic information that works on lots of devices. The most interesting parts are its static true colour satellite images of [Earth](http://google.com/maps), the [Moon](http://google.com/moon), the [Sky](http://google.com/sky) and [Mars](http://google.com/mars), and the interactive 360&deg; panoramas of Earth ([StreetView](http://google.com/maps/views)). There's a [mobile version](https://www.google.com/mobile/maps/), and an installable program called [Google Earth](http://earth.google.com). Then there's [Google Map Maker](http://mapmaker.google.com), where anyone can sign up to add or update map data. All of these are connected in one way or another.
 
-### How Google gets sattelite images?
+### How does Google get satellite images?
 
-The sattelite images on these products actually are not captured by Google itself (mostly) but partners who own commercial sattelites. Some of the famous satellite images providers are [DigitalGlobe](http://digitalglobe.com), GeoEye (part of DigitalGlobe now), [NASA](http://earthobservatory.nasa.gov) and so on. The list is huge and for every satellite image it is always credited in bottom right copyright information on Google Maps.
+Mostly, Google doesn't take them. Partners who own commercial satellites do. Well known providers include [DigitalGlobe](http://digitalglobe.com), GeoEye (now part of DigitalGlobe) and [NASA](http://earthobservatory.nasa.gov). The list is long, and every image is credited in the copyright notice at the bottom right of Google Maps.
 
-These images are taken from time to time, analyzed, processed and then made available to the products. Some of the possible important things to consider here are:
+The images are taken now and then, analysed, processed and added to the products. The conditions that matter probably include:
 
 - bright sun light
 - no clouds
@@ -32,54 +32,54 @@ These images are taken from time to time, analyzed, processed and then made avai
 - less human activity on streets
 - less air traffic activity
 
-and list probably continues. For example, you will also note that images in Google StreetView are mostly taken on a weekend or at time of the day with less activities as you can see most businesses are shut normally. _hint_
+and so on. You'll notice, for example, that Street View images are mostly taken at weekends or at quiet times of day, which is why most businesses look shut. _hint_
 
-> There are no live sattelite images on Google mapping products – at least not yet!
+> There are no live satellite images in Google's mapping products. Not yet, anyway.
 
-There are no specific times to capture the sattelite images. Actually satellites are taking pictures continuously but not all of them are usable for that matter. Normally satellite images on Google products can be as old as 6-7 years old or fresh like 1 week old – depending on situations.
+There's no fixed schedule either. Satellites take pictures all the time, but not all of them are usable. Depending on the place, the imagery on Google's products can be anything from a week to 6 or 7 years old.
 
-Whenever Google updates its imagery, it updates it on [Google LatLng Blog](http://google-latlong.blogspot.com). Google also provides a [Google Earth file](http://mw1.google.com/mw-earth-vectordb/Imagery_Updates/imagery_updates.kml) that contains all places with updated imagery marked with red rectangles<sup>1</sup>. Normally, such an update only appears in Google Earth initially and then eventually it is synchronized to Google Maps, Google Maps Mobile and Google Map Maker.
+When Google updates its imagery, it posts about it on the [Google LatLong Blog](http://google-latlong.blogspot.com). It also publishes a [Google Earth file](http://mw1.google.com/mw-earth-vectordb/Imagery_Updates/imagery_updates.kml) that marks every place with new imagery with a red rectangle<sup>1</sup>. New imagery usually shows up in Google Earth first, then reaches Google Maps, Google Maps Mobile and Google Map Maker.
 
-### How Google Earth is different?
+### How is Google Earth different?
 
-Google Earth on other hand is an extended version of Google Maps in a software form that can only be explored in sattelite or hybrid mode. It also includes layers from various sources including Google itself as well as a [community layer](https://productforums.google.com/forum/#!forum/gec) where anyone can publish their contributions. However these contributions do not become a part of Google data layers in mapping products unlike contributions coming from Google Map Maker (detailed explanation below). Google Earth also provides ability to create custom layers, maps, tours and much more.
+Google Earth is an extended, installable version of Google Maps that you can only view in satellite or hybrid mode. It has layers from various sources, including Google and a [community layer](https://productforums.google.com/forum/#!forum/gec) anyone can publish to. Unlike contributions to Google Map Maker (more on that below), community layer contributions don't become part of the data in Google's mapping products. You can also create your own layers, maps and tours.
 
-### What is Google StreetView?
+### What is Google Street View?
 
-StreetView is basically street level 360&deg; panoramas stitched together. Google uses [cars, trekkers, trolleys, snowmobiles and trikes](http://www.google.co.uk/intl/en-GB/maps/about/behind-the-scenes/streetview/#devices) to captures these images. Originally it started from streets (hence the product name) but it is not limited to streets only any more as Google StreetView goes [under oceans](https://www.google.com/maps/views/streetview/oceans), [inside museums & historical landmarks](https://www.google.com/maps/views/streetview/art-project), ski resorts and much more.
+Street View is street level 360&deg; panoramas stitched together. Google captures them with [cars, trekkers, trolleys, snowmobiles and trikes](http://www.google.co.uk/intl/en-GB/maps/about/behind-the-scenes/streetview/#devices). It started on streets, hence the name, but now goes [under the ocean](https://www.google.com/maps/views/streetview/oceans), [inside museums and historic landmarks](https://www.google.com/maps/views/streetview/art-project), up ski slopes and more.
 
-People can also [create their own StreetViews using a camera](http://google-latlong.blogspot.com/2013/12/create-your-own-street-view.html?m=1) and submit to [Google Maps Views](https://google.com/maps/views) gallery from where it eventually appears in Google Maps as part of [StreetView coverage layer](http://www.google.co.uk/intl/en-GB/maps/about/behind-the-scenes/streetview/#where).
+You can also [make your own Street View with a camera](http://google-latlong.blogspot.com/2013/12/create-your-own-street-view.html?m=1) and submit it to the [Google Maps Views](https://google.com/maps/views) gallery. From there it eventually appears on Google Maps as part of the [Street View coverage layer](http://www.google.co.uk/intl/en-GB/maps/about/behind-the-scenes/streetview/#where).
 
-### How Google Maps gets traffic information?
+### How does Google Maps get traffic information?
 
-Probably one of the most useful features is up-to-dated traffic situation. Traffic data comes through [Google Transit](http://maps.google.co.uk/intl/en/landing/transit/) a separate product to Google Maps where all this data is provided by third parties. Mostly these sources are local transport agencies or government departments who provide information in specific formats to Google. Like StreetView, traffic data is also available in certain countries only.
+Live traffic is probably one of the most useful features. The data comes through [Google Transit](http://maps.google.co.uk/intl/en/landing/transit/), a separate product, and is supplied by third parties, mostly local transport agencies and government departments that send it to Google in set formats. Like Street View, it's only available in some countries.
 
-### Where does all map data come from?
+### Where does the map data come from?
 
-Google has a huge list of data providers from each country that includes partners such as local government departments and companies like Yellow Pages etc. However, for a part of world it was still very difficult to get such data especially countries with certain restrictions and limitations on providing public data.
+Google has a long list of data providers in each country, including local government departments and companies like Yellow Pages. In some parts of the world, though, that data was very hard to get, especially in countries that restrict what public data they release.
 
-Since 2008 Google started sourcing data for such destinations from its product called Google Map Maker. Map Maker is a web based cartography platform where registered users can add, edit and in some cases remove data. Any kind of contribution is reviewed by other contributors acting as reviewers. Contributors also gain or loose trust levels based on their good or bad contributions.
+From 2008 Google started sourcing data for those places through Google Map Maker, a web based mapping platform where registered users can add, edit and sometimes remove data. Other contributors review every change, and contributors gain or lose trust depending on the quality of their edits.
 
-This product saw a vast input from kind of destinations mentioned above. For example, whatever data you see for [Pakistan on Google Maps](https://maps.google.com?q=Pakistan) today, has come from [individuals' contributions at Google Map Maker](http://j.mp/pk-mappers) and there are [many many more examples](http://google-latlong.blogspot.com) like Pakistan.
+Places like that saw a huge amount of input. All the data you see for [Pakistan on Google Maps](https://maps.google.com?q=Pakistan) today came from [individuals contributing on Google Map Maker](http://j.mp/pk-mappers), and there are [many more examples](http://google-latlong.blogspot.com) like Pakistan.
 
-Map data synchronization works opposite to how it is mentioned above for sattelite imagery. Reviewed and approved data from Google Map Maker goes to Google Maps, Google Maps Mobile and eventually to Google Earth.
+Map data flows the opposite way to satellite imagery. Reviewed and approved data from Google Map Maker goes to Google Maps, then Google Maps Mobile, and reaches Google Earth last.
 
-> Others products that have indirect attachments to Google Maps are [Google Business](https://www.google.com/business/) (previously Places) and [Panoramio](http://www.panoramio.com/).
+> [Google Business](https://www.google.com/business/) (previously Places) and [Panoramio](http://www.panoramio.com/) are also connected to Google Maps, less directly.
 
-### Here comes the live imagery: <sup>3</sup>
+### Live imagery is coming <sup>3</sup>
 
-[Google recently bought Skybox](http://www.fastcompany.com/3023325/fast-feed/proof-that-cheaper-satellites-still-can-take-incredibly-detailed-photos-of-earth), a company aiming to provide HD quality live satellite footage at public domains. It is becoming more apparent that live imagery is not too far away from being a reality with [these stunning satelling images and HD quality videos](http://www.firstimagery.skybox.com/) taken from SkySat-1 satellite. Here is Burj Khalifa, Dubai in one of the footages:
+[Google recently bought Skybox](http://www.fastcompany.com/3023325/fast-feed/proof-that-cheaper-satellites-still-can-take-incredibly-detailed-photos-of-earth), a company that wants to make HD live satellite footage publicly available. Judging by [these satellite images and HD videos](http://www.firstimagery.skybox.com/) from its SkySat-1 satellite, live imagery isn't far off. Here's the Burj Khalifa in Dubai in one of them:
 
 <iframe title="SkySat-1 satellite footage of Burj Khalifa, Dubai" src="//player.vimeo.com/video/92251790?title=0&amp;byline=0&amp;portrait=0" width="100%" height="432" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 
-If you think that I have missed something in this article, let me know in comments below and I'll try to answer.
+If you think I've missed something, ask in the comments and I'll try to answer.
 
-Enjoy beautiful universe!
+Enjoy this beautiful universe!
 
 <footer>
 
-1. Latest satellite imagery update was on 27 February 2014. It seems that Google has not updated this file since then although satellite imagery have updated at various places in world since this update.
-2. Google Maps Logo copyrights to Google Inc. All products mentioned in this article are registered tradmarks of Google. This article does not reflect Google viewpoints and support.
+1. The last imagery update in that file was on 27 February 2014. Google doesn't seem to have updated the file since, although imagery has changed in various places.
+2. Google Maps logo copyright Google Inc. All products mentioned here are registered trademarks of Google. This post doesn't represent Google's views or have its endorsement.
 3. Updated 13th July 2014
 
 </footer>

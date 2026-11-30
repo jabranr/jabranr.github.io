@@ -4,63 +4,63 @@ title: 'Quick overview of Google Noto Nastaleeq Urdu web font'
 date: 2014-11-11 08:00:00
 categories: articles
 tags: ['articles', Urdu, Typeface, Type, Font, Webfont, Google]
-excerpt: 'Today, Google Web Fonts Early Access announced experimental draft of Noto Nastaleeq typeface. This move makes it a first Urdu Nastaleeq font available in famous web fonts repository.'
+excerpt: 'Google Web Fonts Early Access has released an experimental draft of Noto Nastaleeq, the first Urdu Nastaleeq font in its library.'
 permalink:
 thumbnail: assets/images/google-noto-nastaleeq-draft.jpg
 comment: true
 private: false
 ---
 
-Today, Google Web Fonts Early Access [announced experimental draft of Noto Nastaleeq](http://googledevelopers.blogspot.com.au/2014/11/i-can-get-another-if-i-break-it.html?utm_campaign=noto-urdu-1114&utm_source=jabran.me) (NN) typeface. This move makes it a first Urdu Nastaleeq font available in famous web fonts repository.
+Google Web Fonts Early Access today [released an experimental draft of the Noto Nastaleeq](http://googledevelopers.blogspot.com.au/2014/11/i-can-get-another-if-i-break-it.html?utm_campaign=noto-urdu-1114&utm_source=jabran.me) (NN) typeface. It's the first Urdu Nastaleeq font in Google's web font library.
 
-### Using as Desktop font:
+### As a desktop font
 
-The typeface is available to [download as a single True-Type Font](http://www.google.com/get/noto/) (TTF) file in compressed ZIP format. The major thing to notice is the file size that is amazingly small (~289KB) but keeping in mind the fact that this is an experimental release so file size may increase with future updates. Nevertheless, download the file and simply install the font to use in various system software as well as read web sites that list this typeface in their `font-family`.
+You can [download it as a single TrueType font](http://www.google.com/get/noto/) (TTF) file in a ZIP. The file is surprisingly small, about 289KB, though this is an experimental release and it may grow with later updates. Install it and you can use it in your desktop apps, and read websites that list it in their `font-family`.
 
-### Using as Web font:
+### As a web font
 
-Now comes the interesting part where you have a website in Urdu language and you would like to set Nastaleeq typeface as part of default `font-family`. You can get information on it from [Google Web Fonts Early Access](http://www.google.com/fonts/earlyaccess?utm_campaign=noto-urdu-1114&utm_source=jabran.me) page. Grab the CSS from the page or here you go:
+If you run a website in Urdu and want Nastaleeq as the default `font-family`, the details are on the [Google Web Fonts Early Access](http://www.google.com/fonts/earlyaccess?utm_campaign=noto-urdu-1114&utm_source=jabran.me) page. Copy the CSS from there, or use this:
 
 ```html
 <link rel="stylesheet" href="//fonts.googleapis.com/earlyaccess/notonastaliqurdudraft.css" />
 ```
 
-or Import into CSS:
+Or import it in your CSS:
 
 ```css
 @import url(http://fonts.googleapis.com/earlyaccess/notonastaliqurdudraft.css);
 ```
 
-Then update the `font-family` to include Noto Nastaleeq as suggested and you are good to go.
+Then add Noto Nastaleeq to your `font-family`:
 
 ```html
 body { font-family: 'Noto Nastaliq Urdu Draft', serif; }
 ```
 
-### Reliability / Issues:
+### Reliability and issues
 
-Since this is an experimental release, I would highly recommend NOT to completely rely on it &ndash; as:
+It's an experimental release, so I wouldn't rely on it fully yet:
 
-1. characters kerning, mapping and rendering are still strong issues.
-2. it may still be missing important glyphs that complete the words dictionary in Urdu.
+1. Character kerning, mapping and rendering still have serious problems.
+2. It may be missing glyphs that some Urdu words need.
 
-Google engineer Behdad Esfahbod had a [test drive with Noto Nastaleeq Urdu](http://behdad.org/urdu/) typeface where he tried to tackle some of currently known issues using CSS. In fact, even after some fixes, the main issue with character mapping and kerning remains unresolved as shown in screenshot below.
+Google engineer Behdad Esfahbod [tried out Noto Nastaleeq Urdu](http://behdad.org/urdu/) and worked around some of the known issues with CSS. Even with his fixes, the character mapping and kerning problems remain, as the screenshot below shows.
 
 <img src="../../assets/images/noto-nastaleeq-character-mapping-gone-bonkers.png" alt="Example from Noto Nastaleeq Urdu Draft" />
 <p class="help-block">Messed up character mapping and rendering with Noto Nastaleeq</p>
 
-The [Noto project](https://code.google.com/p/noto/) is hosted at Google Code. All [known issues with Noto Nastaleeq](https://code.google.com/p/noto/issues/list?can=1&q=Noto+Nastaliq&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles) can be seen at project's Issue Tracker. If you are testing this release then you can also [file a new issue](https://code.google.com/p/noto/issues/entry).
+The [Noto project](https://code.google.com/p/noto/) is on Google Code, and the [known issues with Noto Nastaleeq](https://code.google.com/p/noto/issues/list?can=1&q=Noto+Nastaliq&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles) are in its issue tracker. If you're testing the release, you can [file a new issue](https://code.google.com/p/noto/issues/entry) there.
 
-### Alternatives:
+### Alternatives
 
-Urdu fonts have strong support with Naskh and Nastaleeq typefaces for desktop use but the web still lacks the optimized support for Urdu fonts, in particular case of Nastaleeq typeface. If you are looking for a bit more comprehensive web support for Urdu with mix of Naskh and Nastaleeq then you can try few of existing projects.
+On the desktop there are good Naskh and Nastaleeq fonts for Urdu, but on the web the support is still poor, especially for Nastaleeq. If you want something more complete for the web, with a mix of Naskh and Nastaleeq, there are a few existing projects to try.
 
-Some of the very well known projects are by [Center for Language Engineering](http://www.cle.org.pk) (CLE), formely Center for Research in Urdu Language Processing (CRULP). They have [number of fonts](http://www.cle.org.pk/software/localization.htm), in both Naskh and Nastaleeq typefaces that are available to use under appropriate public licenses. However, only [Nafees Pakistani Web Naskh](http://www.cle.org.pk/software/localization/Fonts/nafeesPakistaniWebNaskh.html) is an optimized web compatible font. [Taj Nastaleeq by Alqlm](http://taj.alqlm.org/) is another very comprehensive Urdu Nastaleeq font available for desktop use only under public license. The team behind Taj Nastaleeq has reportedly been working on its web edition.
+The best known come from the [Center for Language Engineering](http://www.cle.org.pk) (CLE), formerly the Center for Research in Urdu Language Processing (CRULP). They have [several fonts](http://www.cle.org.pk/software/localization.htm) in both Naskh and Nastaleeq under public licenses, but only [Nafees Pakistani Web Naskh](http://www.cle.org.pk/software/localization/Fonts/nafeesPakistaniWebNaskh.html) is optimised for the web. [Taj Nastaleeq by Alqlm](http://taj.alqlm.org/) is another thorough Nastaleeq font, under a public license but for desktop only. The team is reportedly working on a web version.
 
-If you are just a web user on PC and only wish to ready and write in Urdu (Naskh/Nastaleeq) over the web then you can try [Pak Urdu Installer](http://www.mbilalm.com/blog/pak-urdu-installer-en/) made by M Bilal that makes PC compatible for Urdu with simple few steps installation process.
+If you just want to read and write Urdu (Naskh or Nastaleeq) on the web from your PC, try M Bilal's [Pak Urdu Installer](http://www.mbilalm.com/blog/pak-urdu-installer-en/). It sets up your PC for Urdu in a few steps.
 
 ### Conclusion
 
-Nevertheless, Noto Nastaleeq Urdu definitely is a milestone in web fonts category and we surely look forward to more updates from Google and have it released as a complete working version soon.
+Noto Nastaleeq Urdu is a big step for Urdu on the web, and I'm looking forward to more updates from Google and a complete release.
 
-PS. Don't grab the TTF file and head to Font Squirrel web font generator – that by the way will reject the conversion because of this font being blacklisted by Monotype. Duh!
+PS. Don't take the TTF file to the Font Squirrel web font generator. It will refuse to convert it because Monotype has blacklisted the font. Duh!

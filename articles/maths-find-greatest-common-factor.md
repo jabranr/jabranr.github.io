@@ -4,56 +4,51 @@ title: Find Greatest Common Factor (Maths series)
 date: 2025-10-20 09:00:00
 categories: articles
 tags: ['articles', 'maths', 'programming', 'formulas', 'algorithm', 'factor', 'gcf', 'gcd', 'hcf', 'hcd']
-excerpt: Documenting my journey of re-learning maths by teaching and helping my son for his 11+ test. Here I learn how to find Great Common Factor (GCF) for given numbers.
+excerpt: I'm re-learning maths while helping my son prepare for his 11+ test. This one is about finding the Greatest Common Factor (GCF) of a set of numbers.
 comment: false
 private: false
 ---
 
-GCF (or HCF) is the largest positive natural number (integer) that divides all given numbers without a remainder. For example, GCF of 18 and 27 is 9.
+The GCF (or HCF) is the largest positive whole number that divides all the given numbers with no remainder. The GCF of 18 and 27 is 9.
 
-Here is a tree breakdown of finding all factors and then choose the common highest factor:
+Here are factor trees for both. Break each number down into prime factors, then multiply the ones they share. Both have 3 × 3, so the GCF is 9:
 
 <div class='sm:flex sm:gap-4 sm:justify-evenly sm:[&>*]:grow'>
 
-```js
-         18
-       /    \
-      9      2
-    /  \       \
-  3     3       1
- /     /
- 1    1
-
+```text
+     18
+    /  \
+   2    9
+       / \
+      3   3
 ```
 
-```js
-         27
-       /    \
-      9      3
-    /  \       \
-  3     3       1
- /     /
- 1    1
+```text
+     27
+    /  \
+   3    9
+       / \
+      3   3
 ```
 
 </div>
 
 ### Problem
 
-Let's think of a real-life example to make use of GCF.
+A real life example:
 
 - A baker has 24 chocolate muffins and 36 vanilla muffins.
-- He wants to pack them in boxes so each box has the same number of muffins and no muffins are left out.
+- He wants to pack them into as many boxes as possible, with the same mix of muffins in every box and none left over.
 
 ### Solution
 
-We can make use of [Euclid’s Algorithm](https://en.wikipedia.org/wiki/Euclidean_algorithm).
+Use the subtraction form of [Euclid's algorithm](https://en.wikipedia.org/wiki/Euclidean_algorithm):
 
-- Subtract smallest number from largest number
-- Subtract smallest number from result of previous calculation until reach zero
-- GCF is the number before it reached zero
+- Subtract the smaller number from the larger one
+- Replace the larger number with the result, and repeat with the new pair
+- Stop when the two numbers are equal. That number is the GCF (one more subtraction gives zero)
 
-So from our above example we have largest number is 36 and smallest number is 24:
+In the example the larger number is 36 and the smaller is 24:
 
 ```md
 36 - 24 = 12
@@ -61,9 +56,9 @@ So from our above example we have largest number is 36 and smallest number is 24
 12 - 12 = 0
 ```
 
-So the GCF is 12 that means the baker needs 12 of each muffins in a box for equal share with no left overs.
+The GCF is 12, so the baker can fill 12 boxes, each with 2 chocolate and 3 vanilla muffins, and nothing is left over.
 
-Here’s a small JavaScript method:
+In JavaScript:
 
 ```js
 function gcf(num1, num2) {
@@ -76,42 +71,35 @@ function gcf(num1, num2) {
 }
 ```
 
-**Example:**
+Example:
 
 ```js
 gcf(24, 36); // 12
 ```
 
----
+### GCF for more than two numbers
 
-### GCF for Multiple Numbers
-
-It gets interesting when there are more than 2 numbers. Using the same Euclid's Algorithm, we can select two largest numbers in given list of numbers and find GCF. Let's say we want to find GCF for 20,50,125 so it will be:
+With more than two numbers, work through the list two at a time: find the GCF of the first two, then the GCF of that result and the next number, and so on. For 20, 50 and 125:
 
 ```
 answer = GCF(GCF(125, 50), 20)
+       = GCF(25, 20)
+       = 5
 ```
 
-Let create a helper method to find 2 largest numbers from the list of numbers:
+The GCF function, updated to take any number of arguments:
 
 ```js
-function getTwoLargest(...args) {
-  const max = Math.max(...args);
-  const rest = args.filter((n) => n !== max);
-  const secondMax = Math.max(...rest);
-  return [max, secondMax];
-}
-```
-
-Let's use this in our original GCF method:
-
-```js
-// accept unknown list of numbers
+// accept any number of arguments
 function gcf(...args) {
-  // reduce to 2 max numbers if needed
-  const [num1, num2] = args.length > 2 ? getTwoLargest(...args) : args;
+  // more than two: fold the list down two at a time
+  if (args.length > 2) {
+    const [first, second, ...rest] = args;
+    return gcf(gcf(first, second), ...rest);
+  }
 
-  // rest of the methods remains same as before
+  // two numbers: same as before
+  const [num1, num2] = args;
   const max = Math.max(num1, num2);
   const min = Math.min(num1, num2);
   const diff = max - min;
@@ -121,22 +109,19 @@ function gcf(...args) {
 }
 ```
 
-**Example:**
+Example:
 
 ```js
-gcf(20, 50, 125); // GCF of all three is 25
+gcf(20, 50, 125); // 5
 ```
 
-This same method can be used to find:
-
-- Greatest Common Denominator (GCD)
-- Greatest Common Divisor (GCD)
+The GCF goes by other names too: the Highest Common Factor (HCF) and the Greatest Common Divisor (GCD).
 
 > ### Maths meets programming
 >
-> Helping my son, Omer prepare for the 11+ test reignited my interest in maths. With over couple of decades in programming, I naturally started applying what I was learning—turning formulas into code. This blog is my way of documenting that journey.
+> Helping my son, Omer, prepare for the 11+ test got me interested in maths again. I've been programming for over 20 years, so I kept turning the formulas we covered into code. These posts are my notes from that.
 >
-> > These are simple problems, often solved and available on coding platforms, but this is my personal exploration of learning and implementation.
+> > These problems are simple and you'll find them solved on plenty of coding sites. This is just me working through them.
 
 ### Others in the Maths series
 

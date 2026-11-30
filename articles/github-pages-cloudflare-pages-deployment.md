@@ -4,18 +4,16 @@ title: Wait for Cloudflare Pages deployment in GitHub Actions
 date: 2026-04-20 07:00:00
 categories: articles
 tags: [articles, GitHub, GitHub Actions, GitHub Workflows, Cloudflare, Cloudflare Pages]
-excerpt: 'How to wait for a Cloudflare Pages deployment to complete in GitHub Actions before running dependent jobs like E2E tests or Lighthouse checks.'
+excerpt: 'Make GitHub Actions wait for a Cloudflare Pages deployment to finish before E2E tests or Lighthouse checks run against it.'
 comment: true
 private: false
 ---
 
-If you deploy to [Cloudflare Pages](https://pages.cloudflare.com/) and run end-to-end tests, smoke checks, or cache-purge steps afterwards, you have probably hit this problem: your workflow happily marches on to the next step before Cloudflare has even finished building the site.
+If you deploy to [Cloudflare Pages](https://pages.cloudflare.com/) and run end-to-end tests, smoke checks or cache purges afterwards, you've probably seen the workflow move on to the next step before Cloudflare has finished building the site.
 
-The deployment is asynchronous. Your workflow can move on before the Cloudflare Pages deployment check for that commit is complete, so subsequent steps that depend on the live URL can end up running against a stale — or entirely absent — deployment.
+Cloudflare deploys asynchronously, so the workflow doesn't wait for the Pages check on that commit to finish. Any step that hits the live URL can end up testing an old deployment, or one that doesn't exist yet.
 
-Here is how I solved that with a small reusable GitHub Actions workflow.
-
----
+I fixed it with a small reusable GitHub Actions workflow.
 
 ### The problem
 
@@ -26,23 +24,21 @@ A typical CD pipeline for a Cloudflare Pages project looks roughly like this:
 → run E2E tests (against live URLs)
 ```
 
-The deploy step triggers Cloudflare's build pipeline, but it returns almost immediately. By the time the test step runs, the deployment is usually still in progress. This leads to flaky test results and false negatives that are frustrating to debug.
+The deploy step starts Cloudflare's build and returns almost straight away. When the tests start, the deployment is usually still running, and you get flaky results and false failures that are a pain to debug.
 
-What we actually need is a step that sits between `deploy` and `run tests` and simply waits — polling GitHub's Checks API until the Cloudflare Pages check run for the current commit is completed.
-
----
+You need a step between `deploy` and `run tests` that waits. It polls GitHub's Checks API until the Cloudflare Pages check run for the current commit has finished.
 
 ### The solution
 
-I put together a reusable composite action, `actions/wait-cf-pages-deployment`, as part of my shared [workflows repository](https://github.com/jabranr/workflows).
+I wrote a reusable composite action, `actions/wait-cf-pages-deployment`, in my shared [workflows repository](https://github.com/jabranr/workflows).
 
-It uses GitHub's Checks API to poll the Cloudflare Pages check run for the current commit and blocks the workflow until one of three things happens:
+It polls the Checks API for the Cloudflare Pages check run on the current commit and blocks the workflow until one of these happens:
 
 - The check run completes with a `success` conclusion
-- The check run completes with a non-success conclusion (and the workflow step fails accordingly)
+- The check run completes with any other conclusion, and the step fails
 - The polling timeout is reached
 
-The action accepts the following inputs:
+Inputs:
 
 | Input          | Required | Description                              |
 | -------------- | -------- | ---------------------------------------- |
@@ -50,7 +46,7 @@ The action accepts the following inputs:
 
 ### Usage
 
-Reference it directly in your workflow step:
+Add it as a step in your workflow:
 
 ```yaml
 jobs:
@@ -65,30 +61,24 @@ jobs:
         run: npm run test:e2e
 ```
 
-E2E tests will not start until `wait-for-deployment` resolves, and `wait-for-deployment` will not resolve until the Cloudflare Pages check run is completed successfully.
-
----
+The E2E tests won't start until the wait step passes, and it only passes once the Cloudflare Pages check run has succeeded.
 
 ### How the polling works
 
-Under the hood, the action calls the GitHub Checks API endpoint for the current commit:
+The action calls the Checks API endpoint for the current commit:
 
 ```
 GET /repos/{owner}/{repo}/commits/{ref}/check-runs
 ```
 
-It finds the **Cloudflare Pages** check run in that response, checks whether its `status` is `completed`, and then verifies the `conclusion` is `success`.
+It finds the Cloudflare Pages check run in the response, checks that its `status` is `completed`, then checks that the `conclusion` is `success`.
 
-The action polls every 15 seconds for up to 2 minutes and exits as soon as a terminal status is reached, or once the timeout expires.
-
----
+It polls every 15 seconds for up to 2 minutes, and stops as soon as the check finishes or the time runs out.
 
 ### References
 
 - [actions/wait-cf-pages-deployment on GitHub](https://github.com/jabranr/workflows#actionswait-cf-pages-deployment)
 - [GitHub Checks API documentation](https://docs.github.com/en/rest/checks/runs)
-- [GitHub Actions — reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows)
+- [GitHub Actions: reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows)
 
----
-
-_Updated: 2026-04-22. This article was corrected and updated for technical errors; an earlier version included inaccurate technical details._
+_Updated 2026-04-22: corrected technical errors in an earlier version of this post._

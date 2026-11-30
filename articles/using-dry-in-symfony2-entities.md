@@ -4,20 +4,20 @@ title: 'Using DRY concept in Symfony2 Entities'
 date: 2016-07-25 07:00:00
 categories: articles
 tags: ['articles', Symfony, Symfon2, Doctrine, ORM, Entities, HasLifecycleCallbacks]
-excerpt: 'This is an effort to make Symfony2 workflow (bit more) DRY where Entities are mapped with Doctrine ORM.'
+excerpt: 'Move the fields your Doctrine entities share into one base class and keep your Symfony2 code a bit more DRY.'
 permalink:
 thumbnail:
 comment: true
 private: false
 ---
 
-<p class="lead">This is an effort to make Symfony2 workflow (bit more) DRY where Entities are mapped with Doctrine ORM.</p>
+<p class="lead">A way to make a Symfony2 app a bit more DRY when its entities are mapped with Doctrine ORM.</p>
 
-Such mapped entities sometimes share same attributes between them i.e. `id`, `timestamps` etc. In order to use [DRY concept](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) here we can create a base entity and then every new entity can extend it to share those attributes. Let's start by creating two entities with repeated attributes.
+Mapped entities often share attributes, like `id` and timestamps. To follow [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), you can put those in a base entity and have every other entity extend it. Here are two entities that repeat the same attributes.
 
-> An Entity is simply a PHP class.
+> An entity is just a PHP class.
 
-Here are two Entities `User` and `Address`, and they are structured as following:
+`User` and `Address` look like this:
 
 ```php
 <?php namespace Foo\Bar\Entity;
@@ -62,7 +62,7 @@ Here are two Entities `User` and `Address`, and they are structured as following
   }
 ```
 
-Here is the `Address` entity class.
+And `Address`:
 
 ```php
 <?php namespace Foo\Bar\Entity;
@@ -112,9 +112,7 @@ Here is the `Address` entity class.
   }
 ```
 
-As you can see that we have `id`, `createdAt` and `updatedAt` attributes that are being repeated in both entities. To implement a DRY concept here we are going to create a new entity class that will have the shared/repeated attributes and then can be extended by other entities.
-
-Let's create a `BaseEntity` class and move the repeated values to it.
+Both have `id`, `createdAt` and `updatedAt`. We'll move those into a new `BaseEntity` class that the other entities extend.
 
 ```php
 <?php namespace Foo\Bar\Entity;
@@ -147,7 +145,7 @@ class BaseEntity {
     // getters setters
 ```
 
-Note a new annotation `@ORM\MappedSuperclass` at top of the `BaseEntity` that makes sure that attributes in this entity are properly extended into sub-entities. Now we can remove these attributes from `User` and `Address` entities and extend our `BaseEntity` class into these.
+The `@ORM\MappedSuperclass` annotation at the top makes sure its attributes are mapped in the entities that extend it. Now remove those attributes from `User` and `Address` and have them extend `BaseEntity`.
 
 ```php
 <?php namespace Foo\Bar\Entity;
@@ -206,11 +204,9 @@ Note a new annotation `@ORM\MappedSuperclass` at top of the `BaseEntity` that ma
   }
 ```
 
-Our entities are already started to look cleaner.
+The entities already look cleaner, and with the shared attributes in one place we can build on them.
 
-Now since we have some shared attributes in one entity, this gives us flexibility to add further enhancements to it as required.
-
-Let's add some automation to make sure that both timestamps `createdAt` and `updatedAt` are properly set before we persist or update the records to our database. For that we will use `@ORM\PrePersist` and `@ORM\PreUpdate` annotations in custom methods. We also need an additional annotation `@ORM\HasLifecycleCallbacks` at class root level.
+Next, set `createdAt` and `updatedAt` automatically before a record is persisted or updated. We'll use the `@ORM\PrePersist` and `@ORM\PreUpdate` annotations on two methods, plus `@ORM\HasLifecycleCallbacks` on the class.
 
 ```php
 <?php namespace Foo\Bar\Entity;
@@ -242,13 +238,13 @@ class BaseEntity {
     ...
 ```
 
-Now we have two additional custom methods, `setTimestamps` and `setUpdatedTimestamp`. The names for these methods do not really matter so we can name those as we want. First method sets the values for `createdAt` and `updatedAt` attributes just before we **persist a new record** to database. We set the values as `DateTime` object and Symfony2/Doctrine will automatically convert those to required format for database entry. Second method only updates the `updatedAt` value when a database **record is updated**.
+The method names, `setTimestamps` and `setUpdatedTimestamp`, can be anything you like. The first sets `createdAt` and `updatedAt` just before a new record is persisted. We set them as `DateTime` objects and Doctrine converts them to the right database format. The second updates only `updatedAt` whenever a record is updated.
 
-> We can simply extend the `BaseEntity` to any entity and need not worry about generating a primary key attribute (`id`) and timestamps now on.
+> From now on, any entity that extends `BaseEntity` gets a primary key (`id`) and timestamps for free.
 
-### Additional enhancements:
+### More helpers
 
-We can have as many as enhancement we like to the `BaseEntity` and those will be automatically extended to sub-entities. For example we can have a `save` method to persist the record by keeping all logic in `BaseEntity` instead of a controller. In current situation if we are creating a user we will use following steps inside a controller:
+Anything you add to `BaseEntity` is inherited by every entity that extends it. For example, you could add a `save` method so the persistence logic lives there instead of in a controller. Right now, creating a user in a controller looks like this:
 
 ```php
 <?php
@@ -265,11 +261,12 @@ We can have as many as enhancement we like to the `BaseEntity` and those will be
   ...
 ```
 
-By adding following helper method into our `BaseEntity` we can shorten it from 3 lines to 1:
+Add this helper to `BaseEntity` and the `persist` and `flush` calls become a single `save`:
 
 ```php
 <?php namespace Foo\Bar\Entity;
 
+use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -286,7 +283,7 @@ class BaseEntity {
      * @throws \RunTimeException
      * @return void
      */
-    protected function save(EntityManager $em) {
+    public function save(EntityManager $em) {
       if (!$em instanceof EntityManager) {
         throw new \RunTimeException(
           sprintf('Expected an instance of  Doctrine\ORM\EntityManager but got "%s"', gettype($em)), 400
@@ -300,7 +297,7 @@ class BaseEntity {
     ...
 ```
 
-Now we can simply use the `save` method inside our controller:
+It has to be `public` so the controller can call it. Pass it the entity manager:
 
 ```php
 <?php
@@ -309,7 +306,8 @@ Now we can simply use the `save` method inside our controller:
   $user->setName('Foo');
   $user->setEmail('foo@bar.co');
 
-  $user->save();
+  $em = $this->getDoctrine()->getEntityManager();
+  $user->save($em);
   ...
 ```
 
@@ -320,8 +318,8 @@ Now we can simply use the `save` method inside our controller:
   $addr->setStreet('Foo Road');
   $addr->setTown('Fondon');
 
-  $addr->save();
+  $addr->save($em);
   ...
 ```
 
-I hope that this was useful for anyone refactoring their Symfony2 project. Here is the complete [BaseEntity class as a Gist](https://gist.github.com/jabranr/e74b80958a997ffc62b8f8173b7a1e3e). Feel free to suggest any enhancements.
+The full [BaseEntity class is on a Gist](https://gist.github.com/jabranr/e74b80958a997ffc62b8f8173b7a1e3e). Suggestions for improvements are welcome.
