@@ -1,6 +1,7 @@
 ---
 layout: project
 title: PHP library for cURL
+description: 'PHP library for cURL is a PHP library for working with cURL, the tool for making HTTP requests. Its source code is on GitHub.'
 date: 2016-10-10 08:00:00
 tags: projects
 excerpt: >
